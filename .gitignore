@@ -1,0 +1,10 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.gltest_cache/
+.gltest-tmp/
+artifacts/
+.env
+.env.local
+deployments/*.private.json

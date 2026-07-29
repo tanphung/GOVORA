@@ -1,0 +1,31 @@
+# Govora product specification
+
+Govora is an AI-native DAO operating system: communities write a constitution, then use it to route proposals before voting and to verify post-vote obligations after voting. The human DAO controls membership, voting, treasury arithmetic, and execution authority. GenLayer decides only questions requiring shared interpretation of language or public evidence.
+
+## Users
+
+- **Founder / constitution steward:** deploys the DAO, registers members, opens and closes voting, and initiates an eligible release.
+- **Proposer:** authors a proposal whose text is treated as untrusted input until constitutional review succeeds.
+- **Voter / delegate:** votes directly or contributes deterministic weight through delegation, but never both for the same active delegation.
+- **Treasury steward:** monitors deposited, reserved, released, and available GEN.
+- **Beneficiary:** claims a specific milestone using an allow-listed public evidence URL.
+- **Reviewer:** inspects state, consensus output, receipts, and explorer evidence without trusting Govora’s frontend.
+
+## State model
+
+`DRAFT → CONSTITUTION_COMPLIANT | NEEDS_REVISION → VOTING_ACTIVE → PASSED | REJECTED → EXECUTED | OBLIGATIONS_ACTIVE` is the proposal path. A grant creates `PENDING → CLAIMED → COMPLETED_PENDING_FINALIZATION | NEEDS_EVIDENCE | BREACHED`; a release is marked `RELEASE_PENDING_CHILD_TX` until its external child transfer is verified.
+
+The bounded procedures are Standard, Large Treasury, Constitution Amendment, Emergency, and Membership/Role. AI selects only one of these existing templates. Each template contains deterministic quorum, threshold, and round-count policy; the model cannot mint a new rule.
+
+## User workflows
+
+Founders deploy one DAO contract with a constitution. Members create drafts and submit them for constitutional review. A compliant proposal exposes its category, cited-clause string, obligation requirement, and rationale before voting. The founder opens/closes the current implementation's voting window, while member signatures prevent duplicate votes and a delegator must revoke outgoing delegation before voting directly. A passed grant reserves GEN; the beneficiary claims using an allow-listed stable URL, GenLayer independently assesses evidence, and the founder releases only a completed claim using a finalization-only external message.
+
+## Governance and product decisions
+
+- Natural-language review is allowed to classify and explain, but deterministic code owns thresholds, round count, authorization, balances, and state transitions.
+- A large treasury action cannot receive weaker rules merely because a model phrases its answer differently.
+- Every grant milestone becomes a separate tranche so one completed deliverable cannot release the entire grant.
+- The seed demonstrates obligations but never claims evidence or releases GEN on behalf of a beneficiary.
+- Accepted execution is useful for live UX, but the UI labels it as awaiting finality. Finality and any triggered child transfer remain separately verifiable.
+- The submission is deliberately one deployed DAO instance. A factory and mutable constitution execution require a separately tested multi-contract release rather than an unverified late addition.
