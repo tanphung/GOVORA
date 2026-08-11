@@ -1,8 +1,8 @@
 # Reviewer demo script
 
-1. Open **Overview** and explain that every metric comes from the Bradbury contract at `0x9e96022Fe428C3783135902029ED019a59e542EC`.
+1. Open **Overview** and explain that every metric comes from the Bradbury contract at `0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940`.
 2. Open **Constitution** and show the five bounded procedures. Explain that AI may route a proposal only into one of these deterministic policies.
-3. Open **Proposals**. Show P-1 as an executed general proposal, then open its real review receipt `0xe8bc7afb775eba0d62a3bbe30aea6d758eded8a9332d82b0e2cd35c3c8531622`.
+3. Open **Proposals**. Show P-1 as an executed general proposal, then open its real review receipt `0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3`.
 4. Show P-2 as the two-milestone grant. After execution, point out that its `0.01 GEN` request becomes two independently releasable `0.005 GEN` obligations.
 5. Open **Treasury** and distinguish deposited, reserved, released, and available GEN. The showcase seed deposits only `0.02 GEN`.
 6. Open **Members** and **Delegation** to show role-gated writes and the rule preventing a delegator from also voting directly.

@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.4.0 — 2026-07-30
+## 1.5.0 - 2026-08-11
+
+- Made governance category and staged-obligation routing deterministic on-chain.
+- Replaced broad comparative review consensus with independent validator re-evaluation of the material constitutional decision.
+- Added direct coverage for standard grants, constitutional amendments, and large-treasury routing.
+
+## 1.4.0 - 2026-07-30
 
 - Deployed the current submission contract to Bradbury and connected the frontend to live state.
 - Added comparative constitutional review, bounded governance procedures, delegated voting weight, quorum, supermajority, and two-round constitution amendments.

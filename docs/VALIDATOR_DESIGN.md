@@ -1,23 +1,17 @@
 # Validator design
 
-## Constitutional routing
+## Constitutional review
 
-The leader receives the active constitution, a fixed serialized bounded policy, and proposal text surrounded by `untrusted-proposal` delimiters. It must return one enumerated decision/category, a Boolean obligation requirement, cited clauses, blocking issues, and a concise rationale. Category routing is explicit: constitution, emergency, membership, large treasury, and standard cases cannot be invented or renamed.
+The contract deterministically routes proposal type and amount into `STANDARD`, `LARGE_TREASURY`, `CONSTITUTION_AMENDMENT`, `EMERGENCY`, or `MEMBERSHIP_ROLE`. It also deterministically decides whether a funded grant with milestones requires obligations. AI cannot rename or override these fields.
 
-The deployed review uses GenLayer’s comparative Equivalence Principle. Independent validators judge whether results are materially equivalent under fixed criteria: same compliance decision, same bounded category, and same obligation requirement. Free-form wording may differ. A valid JSON shape is necessary but insufficient; a well-formed answer with the wrong category or decision must not pass.
+The leader receives the active constitution, deterministic route, and proposal text inside `untrusted-proposal` delimiters. It returns an enumerated compliance decision plus clauses, blocking issues, and rationale. Each validator independently runs the same review and accepts only when its material `decision` matches the leader; well-formed JSON alone is insufficient. Category, obligation routing, voting thresholds, and state changes remain deterministic.
 
 ## Obligation evidence
 
-Claims are restricted to GitHub, raw GitHub, GenLayer docs, or Bradbury explorer HTTPS URLs. The leader independently fetches the URL, limits processed content, separates it as `untrusted-evidence`, and produces an enumerated outcome plus criterion result. The validator refetches and independently evaluates the same criterion, then compares both material fields. Evidence prose cannot redefine the task.
+Claims are restricted to GitHub, raw GitHub, GenLayer docs, or Bradbury explorer HTTPS URLs. The leader fetches the URL, bounds the processed content, separates it as untrusted evidence, and returns an enumerated outcome and criterion result. Each validator refetches and independently evaluates the same criterion, then compares both material fields.
 
-The expected outcomes are `COMPLETED / PASS`, `NEEDS_EVIDENCE / INSUFFICIENT`, or `BREACHED / FAIL`. Unavailable, injected, malformed, contradictory, or inconclusive material must resolve to non-success or a controlled transaction error; it must never silently unlock a release. Mutable sources are permitted only within the narrow host allow-list, while immutable commits/releases are recommended to reviewers.
+Expected pairs are `COMPLETED / PASS`, `NEEDS_EVIDENCE / INSUFFICIENT`, or `BREACHED / FAIL`. Unavailable, injected, malformed, contradictory, or inconclusive evidence cannot unlock release.
 
-## Side-effect discipline
+## Side effects and transparency
 
-Leader and validator callbacks do not write storage, increment counters, transfer GEN, or emit child messages. The deterministic method validates the consensus result first and only then records an evaluation and changes obligation state.
-
-## Transparency
-
-The contract stores only consensus-approved output. The UI may show that rationale as consensus output. It must show validator addresses, votes, provider/model metadata, rounds, and appeals only if a real Bradbury receipt exposes them; Govora never invents individual validator prose.
-
-Timeout, leader rotation, undetermined consensus, and finality remain protocol lifecycle facts. The seeder records and surfaces them, refuses to duplicate an in-flight review, and advances only after `FINISHED_WITH_RETURN` plus observable state.
+Leader and validator callbacks never write storage, increment counters, transfer GEN, or emit child messages. Deterministic code records consensus output only after agreement. The UI shows receipt facts only when exposed by Bradbury and never invents individual validator reasoning. Any payout requires independent verification of the triggered child transaction.

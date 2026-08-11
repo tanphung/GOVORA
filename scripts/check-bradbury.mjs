@@ -3,13 +3,13 @@ import path from "node:path";
 import { createAccount, createClient } from "genlayer-js";
 import { testnetBradbury } from "genlayer-js/chains";
 
-const CONTRACT = "0x9e96022Fe428C3783135902029ED019a59e542EC";
+const CONTRACT = "0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940";
 const DEPLOY_TX =
-  "0xbd414bf797ff6095a3122fe06926b0f38f11bbf2e381c9600f76f2681fab6fc5";
+  "0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f";
 const P1_REVIEW_TX =
-  "0xe8bc7afb775eba0d62a3bbe30aea6d758eded8a9332d82b0e2cd35c3c8531622";
+  "0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3";
 const P2_REVIEW_TX =
-  "0x13e11d8d2de8088e3fd2d9cf034934281b83aad760bd7fc82d08a4ccf519cd23";
+  "0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef";
 
 function loadEnv(file) {
   const values = {};
@@ -34,7 +34,11 @@ function receiptSummary(receipt) {
     status: receipt.statusName ?? receipt.status_name,
     statusCode: receipt.status,
     previousStatus: receipt.previousStatus ?? receipt.previous_status,
-    consensus: receipt.consensusResultName ?? receipt.consensus_result_name,
+    consensus:
+      receipt.resultName ??
+      receipt.result_name ??
+      receipt.consensusResultName ??
+      receipt.consensus_result_name,
     execution:
       receipt.txExecutionResultName ?? receipt.tx_execution_result_name,
     activator: receipt.activator,

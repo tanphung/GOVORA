@@ -12,7 +12,7 @@ const contractAddress = configuredDeployment(configuredAddress) ? configuredAddr
 const explorer = import.meta.env.VITE_GENLAYER_EXPLORER || BRADBURY_EXPLORER;
 const readClient = createClient({ chain: testnetBradbury });
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
-const SHOWCASE_REVIEW_TX = "0xe8bc7afb775eba0d62a3bbe30aea6d758eded8a9332d82b0e2cd35c3c8531622";
+const SHOWCASE_REVIEW_TX = "0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3";
 const navigation = ["Home", "Discover", "My Govora", "Overview", "Proposals", "Constitution", "Treasury", "Obligations", "Members & roles", "Delegation", "Activity", "Reputation", "Settings"];
 
 type Dao = {

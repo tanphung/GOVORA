@@ -1,6 +1,6 @@
 # User guide
 
-1. Build with `npm run build`, serve `dist/`, and open the configured client. Confirm **Settings** shows Bradbury chain `4221` and contract `0x9e96022Fe428C3783135902029ED019a59e542EC`.
+1. Build with `npm run build`, serve `dist/`, and open the configured client. Confirm **Settings** shows Bradbury chain `4221` and contract `0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940`.
 2. Connect a GenLayer-compatible wallet. If it is on another chain, the next write requests Bradbury. Never paste a private key into the browser.
 3. Inspect **Constitution** and its version. The policy table shows the only quorum, approval, and round templates an AI review may select.
 4. In **Proposals**, create an on-chain draft with title, description, action, recipient, attoGEN amount, and milestone count. The wallet must hold a role containing `PROPOSER`.

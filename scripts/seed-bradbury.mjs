@@ -5,9 +5,9 @@ import { createAccount, createClient } from "genlayer-js";
 import { testnetBradbury } from "genlayer-js/chains";
 import { TransactionStatus } from "genlayer-js/types";
 
-const CONTRACT = "0x9e96022Fe428C3783135902029ED019a59e542EC";
+const CONTRACT = "0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940";
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
-const MAX_SPEND_ATTO = 200_000_000_000_000_000n;
+const MAX_TOTAL_SPEND_ATTO = 200_000_000_000_000_000n;
 
 function loadEnv(file) {
   const values = {};
@@ -25,6 +25,11 @@ function parseJson(raw, fallback) {
   } catch {
     return fallback;
   }
+}
+
+function genToAtto(value) {
+  const [whole, fraction = ""] = String(value).split(".");
+  return BigInt(whole) * 10n ** 18n + BigInt(fraction.padEnd(18, "0").slice(0, 18));
 }
 
 const env = loadEnv(path.resolve(".env"));
@@ -46,17 +51,19 @@ if (
 
 const client = createClient({ chain: testnetBradbury, account });
 const startBalance = await client.getBalance({ address: account.address });
+const originalBalance = genToAtto(
+  deploymentRecord.budget.balanceBeforeAllBradburyWorkGEN,
+);
 const transactions = [];
 
-async function spendSoFar() {
+async function totalSpendSoFar() {
   const current = await client.getBalance({ address: account.address });
-  return startBalance > current ? startBalance - current : 0n;
+  return originalBalance > current ? originalBalance - current : 0n;
 }
 
 async function write(functionName, args, value = 0n) {
-  const before = await spendSoFar();
-  if (before >= MAX_SPEND_ATTO) {
-    throw new Error("0.2 GEN seed budget reached; refusing another transaction");
+  if ((await totalSpendSoFar()) >= MAX_TOTAL_SPEND_ATTO) {
+    throw new Error("0.2 GEN total Bradbury budget reached; refusing another transaction");
   }
 
   let hash;
@@ -68,6 +75,7 @@ async function write(functionName, args, value = 0n) {
         functionName,
         args,
         value,
+        consensusMaxRotations: 2,
       });
       break;
     } catch (error) {
@@ -111,8 +119,8 @@ async function write(functionName, args, value = 0n) {
   if (!["ACCEPTED", "FINALIZED"].includes(status) || execution !== "FINISHED_WITH_RETURN") {
     throw new Error(`${functionName} ended with ${status} / ${execution}`);
   }
-  if ((await spendSoFar()) > MAX_SPEND_ATTO) {
-    throw new Error("Seed spend exceeded the 0.2 GEN safety budget");
+  if ((await totalSpendSoFar()) > MAX_TOTAL_SPEND_ATTO) {
+    throw new Error("Total Bradbury spend exceeded the 0.2 GEN safety budget");
   }
   return hash;
 }
@@ -312,6 +320,7 @@ const summary = {
   finalBalanceAttoGEN: finalBalance.toString(),
   observedSpendAttoGEN: spent.toString(),
   observedSpendGEN: Number(spent) / 1e18,
+  totalObservedSpendAttoGEN: (originalBalance > finalBalance ? originalBalance - finalBalance : 0n).toString(),
   showcaseId,
   showcaseStatus: showcase.status,
   grantId,

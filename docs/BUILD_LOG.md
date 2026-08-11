@@ -1,5 +1,16 @@
 # Govora build log
 
+## 2026-08-11
+
+- Reproduced the v1.4 P-2 review disagreement and retained its receipts as remediation evidence.
+- Moved proposal category and obligation routing into deterministic contract logic.
+- Replaced broad comparative review consensus with `run_nondet_unsafe`: validators independently re-run the constitutional review and compare the material decision.
+- Added deterministic routing coverage; GenVM lint passes, 13 direct tests pass, 7 frontend tests pass, and the production build passes.
+- Deployed v1.5 with `node scripts/deploy-bradbury.mjs` to `0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940`.
+- Deployment `0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f` is `ACCEPTED / AGREE / FINISHED_WITH_RETURN`; schema, source, and `get_dao` are verified.
+- Seeded four members, executed P-1, and executed P-2 into two pending `0.005 GEN` obligations. Both review receipts are `AGREE / FINISHED_WITH_RETURN`.
+- Passed final live smoke with `0.02 GEN` deposited and `0.01 GEN` reserved. Current observed outflow is about `0.0608 GEN`; maximum historical drawdown remains about `0.0831 GEN`, below the `0.2 GEN` ceiling.
+
 ## 2026-07-29 to 2026-07-30
 
 ### Product and contract decisions
@@ -23,7 +34,7 @@ node scripts/smoke-bradbury.mjs
 
 Latest local results: GenVM lint 3/3; 12 direct tests; 7 frontend tests; TypeScript and Vite production build pass. Studio consensus integration was not run because no Studio service or deterministic validator fixture was available.
 
-### Submission deployment
+### Historical v1.4 submission candidate
 
 ```powershell
 genlayer deploy --contract contracts/govora.py --fee-value 50000000000000000 --args 'Govora Showcase' 'GOV' 'A public Bradbury DAO demonstrating constitution-driven accountable execution.' 'Govora Showcase Constitution v1. Large grants must use staged payments and independently verifiable public evidence. Constitution amendments require a supermajority and two voting rounds. Emergency powers are narrowly scoped and expire. Public deliverables must remain accessible.'
@@ -37,7 +48,7 @@ genlayer deploy --contract contracts/govora.py --fee-value 50000000000000000 --a
 - P-1 review: `0xe8bc7afb775eba0d62a3bbe30aea6d758eded8a9332d82b0e2cd35c3c8531622`
 - P-1 review result: `FINALIZED / AGREE / FINISHED_WITH_RETURN`
 
-Schema, deployed source, `get_dao`, and the frontend address were verified after deployment. The machine-readable record in `deployments/bradbury.json` is authoritative for the latest P-2 and smoke-test state.
+Schema, deployed source, and `get_dao` were verified for this candidate. It was later superseded by the v1.5 deployment recorded above; `deployments/bradbury.json` is authoritative.
 
 ### Bradbury remediations
 

@@ -8,20 +8,14 @@ Prerequisites:
 - A funded account from the official faucet.
 - GenLayer CLI, GenVM linter, Python test dependencies, and Node dependencies.
 
-Run:
+Verify the CLI network, then use the repository deploy script. It loads the authorized signer from the ignored `.env`, verifies the expected address, limits consensus rotations, and enforces the total `0.2 GEN` budget:
 
 ```powershell
 genlayer network testnet-bradbury
 genlayer config get network
 genlayer account
-.\scripts\deploy-bradbury.ps1 `
-  -Name "Govora Showcase" `
-  -Symbol "GOV" `
-  -Description "A public Bradbury DAO demonstrating constitution-driven accountable execution." `
-  -Constitution "<80+ character constitution>"
+node scripts/deploy-bradbury.mjs
 ```
-
-The current official documentation shows `genlayer network testnet-bradbury`. The CLI installed in this workspace exposes `genlayer network set testnet-bradbury` instead. Both repository PowerShell scripts detect the installed syntax from `genlayer network --help`, then verify the resulting configuration is exactly `testnet-bradbury`.
 
 Require lifecycle `ACCEPTED` or `FINALIZED`, execution `FINISHED_WITH_RETURN`, and an observable contract address. Then verify:
 
@@ -43,7 +37,7 @@ VITE_GENLAYER_EXPLORER=https://explorer-bradbury.genlayer.com
 Seed and smoke:
 
 ```powershell
-.\scripts\seed-showcase.ps1
+node scripts/seed-bradbury.mjs
 node scripts/smoke-bradbury.mjs
 ```
 
@@ -51,9 +45,10 @@ The JS seeder preserves string calldata that the CLI otherwise coerces to `Addre
 
 ## Current submission deployment
 
-- Contract: `0x9e96022Fe428C3783135902029ED019a59e542EC`
-- Deployment: `0xbd414bf797ff6095a3122fe06926b0f38f11bbf2e381c9600f76f2681fab6fc5`
-- P-1 review: `0xe8bc7afb775eba0d62a3bbe30aea6d758eded8a9332d82b0e2cd35c3c8531622`
+- Contract: `0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940`
+- Deployment: `0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f`
+- P-1 review: `0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3`
+- P-2 review: `0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef`
 
 The authoritative machine-readable state, including superseded remediation deployments and pending finality, is [deployments/bradbury.json](../deployments/bradbury.json).
 

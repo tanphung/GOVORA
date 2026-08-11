@@ -1,23 +1,23 @@
 {
-  "status": "NOT_FULLY_VERIFIED",
-  "version": "1.4.0",
+  "status": "VERIFIED_ACCEPTED",
+  "version": "1.5.0",
   "network": "testnet-bradbury",
   "chainId": 4221,
   "deployer": "0xe78def025ce53c9b46ac56cf19f720391119fa5b",
-  "contractAddress": "0x9e96022Fe428C3783135902029ED019a59e542EC",
-  "deploymentTransaction": "0xbd414bf797ff6095a3122fe06926b0f38f11bbf2e381c9600f76f2681fab6fc5",
-  "deploymentCommand": "genlayer deploy --contract contracts/govora.py --fee-value 50000000000000000 --args 'Govora Showcase' 'GOV' 'A public Bradbury DAO demonstrating constitution-driven accountable execution.' 'Govora Showcase Constitution v1. Large grants must use staged payments and independently verifiable public evidence. Constitution amendments require a supermajority and two voting rounds. Emergency powers are narrowly scoped and expire. Public deliverables must remain accessible.'",
-  "lifecycleStatus": "FINALIZED",
+  "contractAddress": "0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940",
+  "deploymentTransaction": "0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f",
+  "deploymentCommand": "node scripts/deploy-bradbury.mjs",
+  "lifecycleStatus": "ACCEPTED",
   "executionResult": "FINISHED_WITH_RETURN",
   "consensusResult": "AGREE",
-  "feeValueCapAttoGEN": "50000000000000000",
   "budget": {
     "maximumGEN": "0.2",
     "balanceBeforeAllBradburyWorkGEN": "23.5836883742621065",
-    "latestObservedBalanceGEN": "23.59596531988185275",
+    "latestObservedBalanceGEN": "23.52291629112162675",
     "lowestObservedBalanceGEN": "23.5005789359761732",
     "maximumObservedOutflowGEN": "0.0831094382859333",
-    "includesShowcasePrincipalGEN": "0.04",
+    "currentObservedOutflowGEN": "0.06077208314047975",
+    "includesShowcasePrincipalGEN": "0.06",
     "withinBudget": true
   },
   "verified": {
@@ -27,36 +27,35 @@
     "getDaoView": true,
     "frontendConfigured": true,
     "productionBuild": true,
-    "finalizedReceipt": true,
+    "receiptExecution": true,
+    "postDeploymentSmoke": true,
     "showcaseP1Executed": true,
     "treasuryFundedAttoGEN": "20000000000000000",
-    "showcaseP2ObligationsActive": false
+    "treasuryReservedAttoGEN": "10000000000000000",
+    "showcaseP2ObligationsActive": true
   },
   "showcase": {
     "members": 4,
     "p1": {
       "id": "P-1",
       "status": "EXECUTED",
-      "reviewTransaction": "0xe8bc7afb775eba0d62a3bbe30aea6d758eded8a9332d82b0e2cd35c3c8531622",
+      "reviewTransaction": "0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3",
       "reviewLifecycle": "ACCEPTED",
       "reviewExecution": "FINISHED_WITH_RETURN",
-      "reviewConsensus": "AGREE"
+      "reviewConsensus": "AGREE",
+      "executeTransaction": "0xe4902c9d5a80838ea6408a58a5b716ffa395a7eb763f710f06911db7a6511d4c"
     },
     "p2": {
       "id": "P-2",
-      "status": "DRAFT",
-      "reviewTransaction": "0x13e11d8d2de8088e3fd2d9cf034934281b83aad760bd7fc82d08a4ccf519cd23",
-      "reviewLifecycle": "UNDETERMINED",
+      "status": "OBLIGATIONS_ACTIVE",
+      "reviewTransaction": "0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef",
+      "reviewLifecycle": "ACCEPTED",
       "reviewExecution": "FINISHED_WITH_RETURN",
-      "reviewAttempts": [
-        {
-          "transaction": "0x3c24eb2f9f56050c21eddb7d6b4eb2379f3f20cfb8e3794e995a3073d2ee223b",
-          "outcome": "UNDETERMINED"
-        },
-        {
-          "transaction": "0x13e11d8d2de8088e3fd2d9cf034934281b83aad760bd7fc82d08a4ccf519cd23",
-          "outcome": "UNDETERMINED"
-        }
+      "reviewConsensus": "AGREE",
+      "executeTransaction": "0x1e591b3da085428ee2aee1b97b1330739cfc6b1f6f4516d67f0a59256bef5702",
+      "obligations": [
+        { "id": "O-1", "amountAttoGEN": "5000000000000000", "state": "PENDING" },
+        { "id": "O-2", "amountAttoGEN": "5000000000000000", "state": "PENDING" }
       ]
     }
   },
@@ -84,12 +83,18 @@
       "contractAddress": "0x10d3f7DF5A168d0551885808Bc0EEC9AfaFcf435",
       "transaction": "0x4874509619ed233f9f1ff9c4c933edae95fdcc27471745dde31dbcc14285b124",
       "reason": "Superseded after exact LLM-field comparison produced repeated undetermined outcomes."
+    },
+    {
+      "version": "1.4.0",
+      "contractAddress": "0x9e96022Fe428C3783135902029ED019a59e542EC",
+      "transaction": "0xbd414bf797ff6095a3122fe06926b0f38f11bbf2e381c9600f76f2681fab6fc5",
+      "reason": "Superseded after broad comparative review consensus succeeded for P-1 but repeatedly disagreed on the staged grant P-2."
     }
   ],
   "explorer": {
-    "contract": "https://explorer-bradbury.genlayer.com/address/0x9e96022Fe428C3783135902029ED019a59e542EC",
-    "deployment": "https://explorer-bradbury.genlayer.com/tx/0xbd414bf797ff6095a3122fe06926b0f38f11bbf2e381c9600f76f2681fab6fc5",
-    "p1Review": "https://explorer-bradbury.genlayer.com/tx/0xe8bc7afb775eba0d62a3bbe30aea6d758eded8a9332d82b0e2cd35c3c8531622",
-    "p2Review": "https://explorer-bradbury.genlayer.com/tx/0x13e11d8d2de8088e3fd2d9cf034934281b83aad760bd7fc82d08a4ccf519cd23"
+    "contract": "https://explorer-bradbury.genlayer.com/address/0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940",
+    "deployment": "https://explorer-bradbury.genlayer.com/tx/0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f",
+    "p1Review": "https://explorer-bradbury.genlayer.com/tx/0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3",
+    "p2Review": "https://explorer-bradbury.genlayer.com/tx/0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef"
   }
 }

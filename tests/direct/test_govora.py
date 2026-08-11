@@ -93,6 +93,43 @@ def test_member_and_proposal_input_guards(direct_vm, direct_deploy):
         )
 
 
+def test_review_routing_is_deterministic(direct_deploy):
+    dao = deploy_govora(direct_deploy)
+    small_grant = dao.create_proposal(
+        "Small staged documentation grant",
+        "Fund a two-stage public documentation release with independently verifiable evidence.",
+        "GRANT",
+        "Publish release documentation",
+        "0x1111111111111111111111111111111111111111",
+        10**16,
+        2,
+    )
+    amendment = dao.create_proposal(
+        "Amend the public constitution",
+        "Clarify how long public deliverables must remain accessible after completion.",
+        "CONSTITUTION",
+        "Amend the accessibility clause",
+        "",
+        0,
+        0,
+    )
+    large_grant = dao.create_proposal(
+        "Large public infrastructure grant",
+        "Fund a large staged infrastructure release with public evidence for each milestone.",
+        "GRANT",
+        "Build public infrastructure",
+        "0x1111111111111111111111111111111111111111",
+        10 * 10**18,
+        3,
+    )
+
+    assert dao._review_category(dao.proposals[small_grant]) == "STANDARD"
+    assert dao._review_requires_obligations(dao.proposals[small_grant]) is True
+    assert dao._review_category(dao.proposals[amendment]) == "CONSTITUTION_AMENDMENT"
+    assert dao._review_requires_obligations(dao.proposals[amendment]) is False
+    assert dao._review_category(dao.proposals[large_grant]) == "LARGE_TREASURY"
+
+
 def test_proposal_lifecycle_prevents_duplicate_votes(direct_vm, direct_deploy, direct_owner):
     dao = deploy_govora(direct_deploy)
     proposal_id = dao.create_proposal(
