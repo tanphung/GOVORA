@@ -79,6 +79,7 @@ def test_member_and_proposal_input_guards(direct_vm, direct_deploy):
             "",
             0,
             0,
+            "[]",
         )
 
     with direct_vm.expect_revert("Milestones require a reserved GEN amount"):
@@ -90,7 +91,36 @@ def test_member_and_proposal_input_guards(direct_vm, direct_deploy):
             "",
             0,
             2,
+            '["A valid criterion that will not be reached", "Another valid criterion that will not be reached"]',
         )
+
+    with direct_vm.expect_revert("One milestone criterion is required per milestone"):
+        dao.create_proposal(
+            "Incomplete grant criteria",
+            "This grant intentionally omits one independently verifiable milestone criterion.",
+            "GRANT",
+            "Publish two deliverables",
+            "0x1111111111111111111111111111111111111111",
+            10,
+            2,
+            '["Publish only the first independently verifiable deliverable"]',
+        )
+
+
+def test_evidence_verdict_requires_semantically_consistent_pair(direct_deploy):
+    dao = deploy_govora(direct_deploy)
+    complete = {
+        "outcome": "COMPLETED",
+        "criterion_result": "PASS",
+        "extracted_fact": "The release is publicly visible.",
+        "rationale": "The fetched evidence directly satisfies the criterion.",
+    }
+    fabricated_pair = {**complete, "criterion_result": "FAIL"}
+    empty_reasoning = {**complete, "rationale": ""}
+
+    assert dao._valid_evidence_verdict(complete) is True
+    assert dao._valid_evidence_verdict(fabricated_pair) is False
+    assert dao._valid_evidence_verdict(empty_reasoning) is False
 
 
 def test_review_routing_is_deterministic(direct_deploy):
@@ -103,6 +133,7 @@ def test_review_routing_is_deterministic(direct_deploy):
         "0x1111111111111111111111111111111111111111",
         10**16,
         2,
+        '["Publish a public release page containing the documented artifact", "Publish a public reviewer checklist tied to that release"]',
     )
     amendment = dao.create_proposal(
         "Amend the public constitution",
@@ -112,6 +143,7 @@ def test_review_routing_is_deterministic(direct_deploy):
         "",
         0,
         0,
+        "[]",
     )
     large_grant = dao.create_proposal(
         "Large public infrastructure grant",
@@ -121,6 +153,7 @@ def test_review_routing_is_deterministic(direct_deploy):
         "0x1111111111111111111111111111111111111111",
         10 * 10**18,
         3,
+        '["Publish the first public infrastructure artifact", "Publish independently verifiable integration evidence", "Publish the final audited release report"]',
     )
 
     assert dao._review_category(dao.proposals[small_grant]) == "STANDARD"
@@ -140,6 +173,7 @@ def test_proposal_lifecycle_prevents_duplicate_votes(direct_vm, direct_deploy, d
         "",
         0,
         0,
+        "[]",
     )
 
     assert proposal_id == "P-1"
@@ -181,6 +215,7 @@ def test_delegation_adds_weight_and_quorum_is_enforced(direct_vm, direct_deploy,
         "",
         0,
         0,
+        "[]",
     )
     dao.proposal_reviews[proposal_id] = json.dumps(
         {"category": "STANDARD", "procedure": {"quorum_bps": 2000, "approval_bps": 5001, "rounds": 1}}
@@ -209,6 +244,7 @@ def test_supermajority_and_multi_round_procedure(direct_deploy):
         "",
         0,
         0,
+        "[]",
     )
     dao.proposal_reviews[proposal_id] = json.dumps(
         {"category": "CONSTITUTION_AMENDMENT", "procedure": {"quorum_bps": 4000, "approval_bps": 6667, "rounds": 2}}
@@ -235,6 +271,7 @@ def test_treasury_reservation_cannot_be_executed_twice(direct_deploy, direct_vm)
         "0x1111111111111111111111111111111111111111",
         10,
         2,
+        '["Publish the immutable release documentation", "Publish the Bradbury verification report"]',
     )
     dao.proposal_status[proposal_id] = "PASSED"
     dao.treasury_deposited = 100
@@ -249,6 +286,12 @@ def test_treasury_reservation_cannot_be_executed_twice(direct_deploy, direct_vm)
         for obligation_id in obligation_ids
     ]
     assert amounts == [5, 5]
+    obligation_records = [
+        json.loads(json.loads(dao.get_obligation(obligation_id))["obligation"])
+        for obligation_id in obligation_ids
+    ]
+    assert obligation_records[0]["criteria"] == "Publish the immutable release documentation"
+    assert obligation_records[1]["criteria"] == "Publish the Bradbury verification report"
     with direct_vm.expect_revert("Only passed proposals are executable"):
         dao.execute_proposal(proposal_id)
 
@@ -263,6 +306,7 @@ def test_grant_cannot_overreserve_treasury(direct_deploy, direct_vm):
         "0x1111111111111111111111111111111111111111",
         101,
         1,
+        '["Publish the independently verifiable oversized grant deliverable"]',
     )
     dao.proposal_status[proposal_id] = "PASSED"
     dao.treasury_deposited = 100
@@ -284,6 +328,7 @@ def test_obligation_claim_requires_beneficiary_and_stable_url(
         beneficiary,
         10,
         1,
+        '["Evidence must show a public GenLayerJS release history"]',
     )
     dao.proposal_status[proposal_id] = "PASSED"
     dao.treasury_deposited = 10

@@ -33,22 +33,23 @@ Only public browser configuration belongs in `.env.local`. Never place a private
 ## Verified Bradbury deployment
 
 - Network: `testnet-bradbury` (chain ID `4221`)
-- Contract: `0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940`
-- Deploy transaction: `0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f`
-- P-1 AI review: `0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3`
-- P-2 AI review: `0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef`
-- Receipt result: `ACCEPTED / AGREE / FINISHED_WITH_RETURN`; schema, deployed source, and `get_dao` are observable.
+- Contract: `0x820B8a56Da5481B9e024D02391af86129F07a64B`
+- Deploy transaction: `0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3`
+- P-1 constitutional review: `0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c`
+- P-2 constitutional review: `0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b`
+- O-1 evidence re-evaluation: `0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad`
+- Deployment is `FINALIZED / AGREE / FINISHED_WITH_RETURN`; schema, deployed source, and `get_dao` are observable.
 
-Explorer: [contract](https://explorer-bradbury.genlayer.com/address/0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940), [deployment](https://explorer-bradbury.genlayer.com/tx/0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f), [P-1 review](https://explorer-bradbury.genlayer.com/tx/0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3), [P-2 review](https://explorer-bradbury.genlayer.com/tx/0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef).
+Explorer: [contract](https://explorer-bradbury.genlayer.com/address/0x820B8a56Da5481B9e024D02391af86129F07a64B), [deployment](https://explorer-bradbury.genlayer.com/tx/0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3), [P-1 review](https://explorer-bradbury.genlayer.com/tx/0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c), [P-2 review](https://explorer-bradbury.genlayer.com/tx/0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b), [O-1 evaluation](https://explorer-bradbury.genlayer.com/tx/0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad).
 
-The live showcase contains four members, executed P-1, obligations-active P-2, a `0.02 GEN` treasury, and two pending `0.005 GEN` milestone obligations reserving `0.01 GEN`. No automated payout was made. The post-deployment smoke test passes. Exact receipt and remediation history is in [deployments/bradbury.json](deployments/bradbury.json).
+The live showcase uses three real signing wallets. Anika proposes and delegates to Minh; Minh votes with weight two and triggers validator reviews; the founder supplies a third vote and executes. P-2 reserves two `0.002 GEN` obligations from a `0.006 GEN` treasury. O-1 first produced a real `NEEDS_EVIDENCE / INSUFFICIENT` verdict, then passed after its source was remediated to the official raw documentation. Its evaluation is accepted but not finalized, so payout remains locked.
 
 ## Known limitations
 
 - One deployed contract represents one DAO; a multi-DAO factory is roadmap work.
 - Voting close is founder-triggered rather than time-enforced.
 - Reputation records are visible, but automatic scoring is not activated.
-- The local `.env` contains one signing key. Live Bradbury writes use that founder; distinct-sender authorization, delegation, and role behavior use separate direct-test accounts.
+- Three ignored local signing keys were used for the live multi-wallet showcase; no key is present in source, frontend variables, logs, or commits.
 - A parent release receipt is not proof of payment; any triggered child transfer must be verified independently.
 - No hosting credential is available in this workspace, so `dist/` is the verified frontend artifact rather than a public frontend URL.
 

@@ -3,13 +3,13 @@ import path from "node:path";
 import { createAccount, createClient } from "genlayer-js";
 import { testnetBradbury } from "genlayer-js/chains";
 
-const CONTRACT = "0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940";
+const CONTRACT = "0x820B8a56Da5481B9e024D02391af86129F07a64B";
 const DEPLOY_TX =
-  "0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f";
+  "0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3";
 const P1_REVIEW_TX =
-  "0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3";
+  "0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c";
 const P2_REVIEW_TX =
-  "0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef";
+  "0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b";
 
 function loadEnv(file) {
   const values = {};

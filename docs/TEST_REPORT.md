@@ -1,26 +1,19 @@
-# Test report - 2026-08-11
+# Test report - 2026-08-12
 
 | Category | Command | Result |
 |---|---|---|
-| GenVM lint + semantic validation | `genvm-lint check contracts/govora.py --json` | PASS; 3 checks, 20 ABI methods |
-| Direct contract tests | `pytest tests/direct/ -v` | PASS; 13 passed |
-| Frontend tests | `npm test` | PASS; 7 passed in 2 files |
-| Frontend production build | `npm run build` | PASS; TypeScript and Vite build |
-| Frontend provenance browser audit | production preview + live Bradbury reads | PASS; exact P-1/P-2 rationale, two real receipt links, no console errors, no synthetic evidence verdict |
-| Bradbury deploy/read | deploy script, `schema`, `call get_dao` | PASS; `ACCEPTED / AGREE / FINISHED_WITH_RETURN` |
-| Bradbury P-1 lifecycle | budgeted seed + live reads | PASS; reviewed, voted, closed, executed |
-| Bradbury P-2 lifecycle | budgeted seed + live reads | PASS; reviewed, voted, executed into O-1/O-2 |
-| Post-deployment smoke | `node scripts/smoke-bradbury.mjs` | PASS |
-| Integration / simulator | `gltest ... --network studionet` | NOT RUN; no integration directory or reachable Studio fixture |
+| GenVM lint + ABI validation | `genvm-lint check contracts/govora.py --json` | PASS; 3 checks, 20 ABI methods |
+| Direct contract tests | `pytest tests/direct/ -q` | PASS; 14 passed |
+| Frontend tests | `npm test -- --run` | PASS; 7 passed in 2 files |
+| Production build | `npm run build` | PASS; TypeScript + Vite |
+| Live Bradbury smoke | `node scripts/smoke-bradbury.mjs` | PASS; schema, source, state, 5 representative receipts |
+| Browser audit | production preview + live Bradbury reads | PASS; responsive evidence-first UI, live receipt rail, no synthetic validator text |
+| Studionet integration | `gltest ... --network studionet` | NOT RUN; repository has no integration fixture; live Bradbury consensus receipts are verified instead |
 
-The direct suite covers initialization, constructor guards, founder authorization, addresses, proposal inputs, deterministic review routing, duplicate voting, delegation cycles and weight, quorum, supermajority, two-round voting, treasury over-reservation, exact milestone tranches, beneficiary/evidence gates, duplicate claims, and double execution prevention.
+The direct suite covers constructor/input guards, authorization, deterministic category routing, proposal-specific milestone criteria, semantic outcome/result pairing, delegation cycles and vote weight, quorum, supermajority, multi-round voting, reservation limits, exact tranches, beneficiary/evidence gates, duplicate claims, and one-time execution.
 
-Bradbury v1.4 showed that broad comparison of AI-generated review fields could disagree even when the leader decision was sensible. In v1.5, category and obligation routing are deterministic; each validator independently re-runs the constitutional decision and compares the material `decision` field. Both live v1.5 reviews reached `AGREE / FINISHED_WITH_RETURN` and produced observable state.
+Live state confirms three signing wallets, Anika-to-Minh delegation, weight-two delegate votes, two compliant reviews, P-1 executed, P-2 obligations-active, two exact `0.002 GEN` tranches, `0.006 GEN` deposited, and `0.004 GEN` reserved.
 
-Smoke assertions confirmed four members, two proposals, executed P-1, obligations-active P-2, O-1/O-2 at `0.005 GEN` each, `0.02 GEN` deposited, and `0.01 GEN` reserved. No evidence claim or payout was automated, so there is no child payment transaction to report.
+O-1 produced two real web adjudications. The initial page render lacked the required Bradbury line, so validators stored `NEEDS_EVIDENCE / INSUFFICIENT`. The remediated raw official source contains the Bradbury faucet row; validators stored `COMPLETED / PASS`, extracted fact, and rationale. The frontend renders these contract fields verbatim. The successful evaluation receipt remains accepted, so the UI locks release and there is no child payment transaction.
 
-The frontend provenance audit verified that both displayed proposal rationales exactly match the strings returned by Bradbury contract state. The obligation page currently has no evaluation in state and therefore displays no PASS/FAIL or generated conclusion. When an evaluation exists, the renderer shows the complete stored outcome, criterion result, extracted fact, and rationale without synthesizing text.
-
-The latest balance was `23.52291629112162675 GEN` versus the original `23.5836883742621065 GEN`, a current observed outflow of `0.06077208314047975 GEN`. The maximum historical drawdown remains `0.0831094382859333 GEN`, below the `0.2 GEN` ceiling.
-
-`npm run build` reports a non-failing warning for a JavaScript chunk above 500 kB. It does not affect correctness. Studio consensus integration is represented by live Bradbury receipts rather than a simulated run.
+Total observed founder outflow remained below the user-approved `0.2 GEN` ceiling; the last recorded value was approximately `0.0911 GEN`. The Vite build emits a non-failing bundle-size warning above 500 kB.

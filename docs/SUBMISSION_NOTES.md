@@ -1,19 +1,20 @@
 # Govora submission notes
 
-Govora gives a DAO a constitution that governs. GenLayer validators independently decide whether proposals comply with the natural-language constitution, while deterministic contract code selects the bounded procedure and enforces roles, vote weights, quorum, thresholds, rounds, reserves, and one-time execution. Approved grants become independently releasable milestone obligations, and validators must inspect permitted public evidence before release.
+Govora solves a governance trust problem: qualitative constitutional rules and public milestone evidence can affect on-chain voting eligibility, treasury reservation, and eventual payout. GenLayer validators independently decide constitutional compliance and fetch permitted public evidence. Deterministic contract code selects procedure, enforces roles and delegation, counts votes, reserves GEN, and applies one-time state transitions.
 
-The verified submission deployment is `0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940` on Bradbury. Deployment, both AI reviews, schema, source, basic reads, showcase seed, and final smoke all pass with successful execution. P-1 is executed. P-2 is obligations-active with two pending `0.005 GEN` obligations backed by `0.01 GEN` reserved from a `0.02 GEN` treasury.
+The v1.6 submission deployment is `0x820B8a56Da5481B9e024D02391af86129F07a64B` on Bradbury. Deployment `0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3` is finalized with successful execution; schema, source, views, frontend build, and live smoke are verified.
 
-Govora is not a proposal summarizer: consensus output changes enforceable on-chain state. It continues from constitutional review through deterministic governance, treasury reservation, milestone evidence adjudication, and child-transfer verification. It does not fabricate validator prose or hide disagreement receipts; superseded deployment history remains in `deployments/bradbury.json`.
+The showcase uses three real signing wallets: founder, Anika (builder/proposer), and Minh (delegate/voter). Anika delegates to Minh, who casts weight-two votes; the founder casts the third vote. P-1 is executed. P-2 reserves `0.004 GEN` as two proposal-specific `0.002 GEN` obligations from a deliberately small `0.006 GEN` treasury.
+
+O-1 demonstrates substantive web consensus. The first fetched page produced `NEEDS_EVIDENCE / INSUFFICIENT`. Anika replaced it with the official raw GenLayer documentation; the independent re-evaluation produced `COMPLETED / PASS`, an extracted fact, and rationale stored by the contract. The frontend renders those exact fields and receipt lifecycle. The successful evaluation is accepted but not finalized, so release remains locked and no payout is claimed.
 
 Current limitations:
 
-- The contract is a single-DAO operating instance; a factory is roadmap work.
-- Voting periods are not time-enforced; founder close is explicit.
-- Delegation weight is evaluated at voting time instead of from a persisted snapshot.
-- Reputation storage and UI exist, but automatic scoring is not active.
-- The local `.env` has one signing key, so live writes use one founder. Direct tests use distinct accounts for authorization and delegation behavior.
-- No frontend hosting credential was available; `dist/` is the verified production artifact.
-- No payout was attempted. A future release must verify every triggered child transaction before reporting payment complete.
+- One deployed contract represents one DAO; a factory is roadmap work.
+- Founder closes voting explicitly; voting windows are not time-enforced.
+- Delegation weight is evaluated at vote time rather than snapshotted.
+- Reputation storage is visible but automatic scoring is inactive.
+- No public frontend hosting credential or git remote is configured; `dist/` is the verified frontend artifact and the complete repository is required for submission.
+- A future release must reconcile final child-transfer success on-chain before calling an obligation fully paid.
 
-The next credible steps are a factory, proposal-approved constitution upgrades, vote snapshots, finalized-activity reputation rules, and explicit on-chain reconciliation for child transfers.
+Exact addresses, receipts, lifecycle status, budget, and remediation history are in `deployments/bradbury.json`.

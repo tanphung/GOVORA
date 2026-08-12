@@ -1,24 +1,28 @@
 {
-  "status": "VERIFIED_ACCEPTED",
-  "version": "1.5.0",
+  "status": "VERIFIED_ACCEPTED_WITH_FINALITY_PENDING",
+  "version": "1.6.0",
   "network": "testnet-bradbury",
   "chainId": 4221,
   "deployer": "0xe78def025ce53c9b46ac56cf19f720391119fa5b",
-  "contractAddress": "0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940",
-  "deploymentTransaction": "0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f",
+  "contractAddress": "0x820B8a56Da5481B9e024D02391af86129F07a64B",
+  "deploymentTransaction": "0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3",
   "deploymentCommand": "node scripts/deploy-bradbury.mjs",
-  "lifecycleStatus": "ACCEPTED",
+  "lifecycleStatus": "FINALIZED",
   "executionResult": "FINISHED_WITH_RETURN",
   "consensusResult": "AGREE",
   "budget": {
     "maximumGEN": "0.2",
     "balanceBeforeAllBradburyWorkGEN": "23.5836883742621065",
-    "latestObservedBalanceGEN": "23.52291629112162675",
-    "lowestObservedBalanceGEN": "23.5005789359761732",
-    "maximumObservedOutflowGEN": "0.0831094382859333",
-    "currentObservedOutflowGEN": "0.06077208314047975",
-    "includesShowcasePrincipalGEN": "0.06",
-    "withinBudget": true
+    "latestObservedOutflowGEN": "0.09124042962780925",
+    "withinBudget": true,
+    "demoWalletTargetGENEach": "0.003",
+    "treasuryDepositGEN": "0.006",
+    "grantReservedGEN": "0.004"
+  },
+  "actors": {
+    "founder": "0xe78def025ce53c9b46ac56cf19f720391119fa5b",
+    "builder": "0xDeBb2FF8cB7b55006336bD6F3525b4009b1535FC",
+    "delegate": "0x49A031EA660fbD74555466Cf99d35C135336AA17"
   },
   "verified": {
     "schema": true,
@@ -27,74 +31,36 @@
     "getDaoView": true,
     "frontendConfigured": true,
     "productionBuild": true,
-    "receiptExecution": true,
-    "postDeploymentSmoke": true,
-    "showcaseP1Executed": true,
-    "treasuryFundedAttoGEN": "20000000000000000",
-    "treasuryReservedAttoGEN": "10000000000000000",
-    "showcaseP2ObligationsActive": true
+    "deploymentReceiptExecution": true,
+    "multiWalletState": true,
+    "postDeploymentSmoke": true
   },
   "showcase": {
-    "members": 4,
-    "p1": {
-      "id": "P-1",
-      "status": "EXECUTED",
-      "reviewTransaction": "0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3",
-      "reviewLifecycle": "ACCEPTED",
-      "reviewExecution": "FINISHED_WITH_RETURN",
-      "reviewConsensus": "AGREE",
-      "executeTransaction": "0xe4902c9d5a80838ea6408a58a5b716ffa395a7eb763f710f06911db7a6511d4c"
+    "members": 3,
+    "p1": { "id": "P-1", "status": "EXECUTED", "votesFor": "3", "reviewTransaction": "0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c" },
+    "p2": { "id": "P-2", "status": "OBLIGATIONS_ACTIVE", "votesFor": "3", "reviewTransaction": "0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b" },
+    "o1": {
+      "state": "COMPLETED_PENDING_FINALIZATION",
+      "initialInsufficientEvaluation": "0x26c97bb1539f25d0a3d71444ef7daec1c8e726468b0288930c725bb9b3c9d8ac",
+      "remediatedClaim": "0xafaa2d6a72c672e6468f27d3aad14abde7afab60e43c6d2ab07c0c07bfdcb0bb",
+      "completedEvaluation": "0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad",
+      "completedEvaluationLifecycle": "ACCEPTED",
+      "completedEvaluationExecution": "FINISHED_WITH_RETURN",
+      "verdict": "COMPLETED",
+      "criterionResult": "PASS",
+      "releaseTransaction": null,
+      "releaseReason": "Evaluation receipt is not FINALIZED; payout remains locked."
     },
-    "p2": {
-      "id": "P-2",
-      "status": "OBLIGATIONS_ACTIVE",
-      "reviewTransaction": "0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef",
-      "reviewLifecycle": "ACCEPTED",
-      "reviewExecution": "FINISHED_WITH_RETURN",
-      "reviewConsensus": "AGREE",
-      "executeTransaction": "0x1e591b3da085428ee2aee1b97b1330739cfc6b1f6f4516d67f0a59256bef5702",
-      "obligations": [
-        { "id": "O-1", "amountAttoGEN": "5000000000000000", "state": "PENDING" },
-        { "id": "O-2", "amountAttoGEN": "5000000000000000", "state": "PENDING" }
-      ]
-    }
+    "o2": { "state": "PENDING" }
   },
   "supersededDeployments": [
-    {
-      "version": "1.0.0",
-      "contractAddress": "0x3E05d48C857685224e38796D5feE1312E2D9f130",
-      "transaction": "0x59ae5f089f5fb90ad23894a8dcb4c96b9a7c136dfb3f6bb32b0cdce904de21bb",
-      "reason": "Pre-remediation baseline; finalized but not the submission target."
-    },
-    {
-      "version": "1.1.0",
-      "contractAddress": "0xcfB35A49C3c3493921E675D4d26E86038ED4D3f8",
-      "transaction": "0xba7859f159f5d72f4df2264acbbca6f177f273c8a86224021de4e43190958476",
-      "reason": "Superseded after Bradbury exposed nondeterministic storage capture."
-    },
-    {
-      "version": "1.2.0",
-      "contractAddress": "0x5624931F40152826Eb06D62739d2425dA806DEeD",
-      "transaction": "0x99216a8647c7fd2537fd1895032def153256e68550dfc7e77f7c24bea7e7b009",
-      "reason": "Superseded to create one independently releasable obligation per milestone."
-    },
-    {
-      "version": "1.3.0",
-      "contractAddress": "0x10d3f7DF5A168d0551885808Bc0EEC9AfaFcf435",
-      "transaction": "0x4874509619ed233f9f1ff9c4c933edae95fdcc27471745dde31dbcc14285b124",
-      "reason": "Superseded after exact LLM-field comparison produced repeated undetermined outcomes."
-    },
-    {
-      "version": "1.4.0",
-      "contractAddress": "0x9e96022Fe428C3783135902029ED019a59e542EC",
-      "transaction": "0xbd414bf797ff6095a3122fe06926b0f38f11bbf2e381c9600f76f2681fab6fc5",
-      "reason": "Superseded after broad comparative review consensus succeeded for P-1 but repeatedly disagreed on the staged grant P-2."
-    }
+    { "version": "1.5.0", "contractAddress": "0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940", "transaction": "0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f", "reason": "Superseded by proposal-specific milestone criteria, semantic verdict-pair validation, multi-wallet showcase, and receipt-ledger UI." }
   ],
   "explorer": {
-    "contract": "https://explorer-bradbury.genlayer.com/address/0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940",
-    "deployment": "https://explorer-bradbury.genlayer.com/tx/0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f",
-    "p1Review": "https://explorer-bradbury.genlayer.com/tx/0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3",
-    "p2Review": "https://explorer-bradbury.genlayer.com/tx/0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef"
+    "contract": "https://explorer-bradbury.genlayer.com/address/0x820B8a56Da5481B9e024D02391af86129F07a64B",
+    "deployment": "https://explorer-bradbury.genlayer.com/tx/0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3",
+    "p1Review": "https://explorer-bradbury.genlayer.com/tx/0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c",
+    "p2Review": "https://explorer-bradbury.genlayer.com/tx/0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b",
+    "completedEvidenceEvaluation": "https://explorer-bradbury.genlayer.com/tx/0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad"
   }
 }

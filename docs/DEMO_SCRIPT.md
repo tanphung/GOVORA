@@ -1,10 +1,10 @@
 # Reviewer demo script
 
-1. Open **Overview** and explain that every metric comes from the Bradbury contract at `0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940`.
-2. Open **Constitution** and show the five bounded procedures. Explain that AI may route a proposal only into one of these deterministic policies.
-3. Open **Proposals**. Show P-1 as an executed general proposal, then open its real review receipt `0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3`.
-4. Show P-2 as the two-milestone grant. After execution, point out that its `0.01 GEN` request becomes two independently releasable `0.005 GEN` obligations.
-5. Open **Treasury** and distinguish deposited, reserved, released, and available GEN. The showcase seed deposits only `0.02 GEN`.
-6. Open **Members** and **Delegation** to show role-gated writes and the rule preventing a delegator from also voting directly.
-7. Open **Obligations**. Explain that a beneficiary must submit an allow-listed public URL, validators evaluate the evidence, and no automated seed releases funds.
-8. Finish in **Activity** and the Bradbury explorer. Emphasize that accepted execution is shown as awaiting finality and that a payout is complete only after its child transfer succeeds.
+1. Open **Overview**. Confirm the contract link targets `0x820B8a56Da5481B9e024D02391af86129F07a64B`, metrics show 3 members, 2 proposals, and 24 contract events, and the receipt rail fetches Bradbury lifecycle/execution live.
+2. Open **Members**. Show founder, Anika, and Minh as three real on-chain addresses. In **Activity**, show Anika's delegation to Minh and Minh's weight-two votes.
+3. Open **Constitution**. Explain that contract code—not the model—routes proposal type/amount into one of five bounded procedures.
+4. Open **Proposals**. Show P-1 executed with 3 votes and P-2 obligations-active with 3 votes. Expand the validator panels and compare their rationale directly with `get_proposal` or the linked receipts.
+5. In P-2, show two proposal-specific milestone criteria and two `0.002 GEN` tranches. The treasury is only `0.006 GEN`, of which `0.004 GEN` is reserved.
+6. Open **Obligations**. Show O-1's official raw evidence URL and stored `COMPLETED / PASS`, extracted fact, and rationale. Explain that the UI creates none of this prose.
+7. Open **Activity**. Show the earlier `O-1 NEEDS_EVIDENCE` event followed by the remediated `O-1 COMPLETED` event. Open both real evaluation receipts.
+8. Point out the finality lock: the successful evaluation is `ACCEPTED / FINISHED_WITH_RETURN`, not finalized. No release button appears and no payment is claimed.

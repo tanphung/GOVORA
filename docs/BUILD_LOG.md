@@ -1,5 +1,14 @@
 # Govora build log
 
+## 2026-08-12 - v1.6 multi-wallet evidence showcase
+
+- Added proposal-specific milestone criteria and semantic verdict-pair validation.
+- Rebuilt the frontend around live contract state, an auto-refreshing Bradbury receipt rail, multi-wallet identity views, and finality-gated release controls.
+- Deployed v1.6 to `0x820B8a56Da5481B9e024D02391af86129F07a64B`; deployment `0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3` is finalized with successful execution.
+- Created and minimally funded two additional ignored demo signers. Three real wallets added members, delegated, proposed, reviewed, and voted on Bradbury.
+- O-1 first returned `NEEDS_EVIDENCE / INSUFFICIENT`, then returned `COMPLETED / PASS` after remediation to the official raw GenLayer docs. The accepted evaluation is not finalized, so payout remains locked.
+- Passed lint (3/3), direct tests (14/14), frontend tests (7/7), production build, browser audit, and live smoke.
+
 ## 2026-08-11
 
 - Reproduced the v1.4 P-2 review disagreement and retained its receipts as remediation evidence.

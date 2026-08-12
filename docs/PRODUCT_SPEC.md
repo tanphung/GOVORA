@@ -15,7 +15,7 @@ Govora is an AI-native DAO operating system: communities write a constitution, t
 
 `DRAFT → CONSTITUTION_COMPLIANT | NEEDS_REVISION → VOTING_ACTIVE → PASSED | REJECTED → EXECUTED | OBLIGATIONS_ACTIVE` is the proposal path. A grant creates `PENDING → CLAIMED → COMPLETED_PENDING_FINALIZATION | NEEDS_EVIDENCE | BREACHED`; a release is marked `RELEASE_PENDING_CHILD_TX` until its external child transfer is verified.
 
-The bounded procedures are Standard, Large Treasury, Constitution Amendment, Emergency, and Membership/Role. AI selects only one of these existing templates. Each template contains deterministic quorum, threshold, and round-count policy; the model cannot mint a new rule.
+The bounded procedures are Standard, Large Treasury, Constitution Amendment, Emergency, and Membership/Role. Contract code selects the template deterministically from proposal type and amount. Each template contains deterministic quorum, threshold, and round-count policy; the model cannot select or mint a rule.
 
 ## User workflows
 
@@ -23,9 +23,9 @@ Founders deploy one DAO contract with a constitution. Members create drafts and 
 
 ## Governance and product decisions
 
-- Natural-language review is allowed to classify and explain, but deterministic code owns thresholds, round count, authorization, balances, and state transitions.
+- Natural-language review decides constitutional compliance and returns source-backed explanation; deterministic code owns category routing, thresholds, round count, authorization, balances, and state transitions.
 - A large treasury action cannot receive weaker rules merely because a model phrases its answer differently.
 - Every grant milestone becomes a separate tranche so one completed deliverable cannot release the entire grant.
-- The seed demonstrates obligations but never claims evidence or releases GEN on behalf of a beneficiary.
+- The multi-wallet seed claims a narrowly scoped research milestone against official GenLayer documentation. It retains an initial insufficient verdict, remediates the source, and re-evaluates. It never releases GEN before evaluation finality.
 - Accepted execution is useful for live UX, but the UI labels it as awaiting finality. Finality and any triggered child transfer remain separately verifiable.
 - The submission is deliberately one deployed DAO instance. A factory and mutable constitution execution require a separately tested multi-contract release rather than an unverified late addition.

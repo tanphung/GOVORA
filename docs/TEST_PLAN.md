@@ -41,6 +41,6 @@ The repository currently has no reachable Studio service or deterministic valida
 - All local lint, direct, frontend, and build commands exit zero.
 - Deploy and write receipts are `ACCEPTED` or `FINALIZED` and `FINISHED_WITH_RETURN`.
 - Schema, source, and expected state are observable at the recorded address.
-- The smoke script sees four members, executed P-1, obligations-active P-2, two exact `0.005 GEN` tranches, and a `0.02 GEN` treasury.
+- The smoke script sees three real signer members, executed P-1, obligations-active P-2, two exact `0.002 GEN` tranches, a `0.006 GEN` treasury, and the substantive O-1 web verdict.
 - Any child transfer is checked independently before a payout is reported complete.
 - Total observed test spend remains below `0.2 GEN`.

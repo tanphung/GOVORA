@@ -45,10 +45,11 @@ The JS seeder preserves string calldata that the CLI otherwise coerces to `Addre
 
 ## Current submission deployment
 
-- Contract: `0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940`
-- Deployment: `0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f`
-- P-1 review: `0xd65c11267d2b78fc1dd4c2f53ffa758ded8edb44a8f9e877403f793d48136fe3`
-- P-2 review: `0x9db767e0d406fb57ea2f0909f7c73aa859785366c6ed776f9118d79ad68cdfef`
+- Contract: `0x820B8a56Da5481B9e024D02391af86129F07a64B`
+- Deployment: `0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3`
+- P-1 review: `0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c`
+- P-2 review: `0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b`
+- O-1 completed evaluation: `0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad`
 
 The authoritative machine-readable state, including superseded remediation deployments and pending finality, is [deployments/bradbury.json](../deployments/bradbury.json).
 
@@ -56,4 +57,4 @@ Never mark a payout complete from the parent receipt alone. Verify any triggered
 
 ## Showcase identities
 
-The live founder/deployer is `0xe78def025ce53c9b46ac56cf19f720391119fa5b`. Three additional public role records use `0x1111111111111111111111111111111111111111`, `0x2222222222222222222222222222222222222222`, and `0x3333333333333333333333333333333333333333`. They are display-only showcase members; no private keys are included or implied. Separate-sender behavior is exercised with generated direct-test accounts.
+The live founder/deployer is `0xe78def025ce53c9b46ac56cf19f720391119fa5b`; builder Anika is `0xDeBb2FF8cB7b55006336bD6F3525b4009b1535FC`; delegate Minh is `0x49A031EA660fbD74555466Cf99d35C135336AA17`. These are real Bradbury signers funded only to `0.003 GEN` targets. Their keys stay in ignored `.env` and must never be committed or exposed to the frontend.

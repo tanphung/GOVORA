@@ -1,18 +1,22 @@
 {
   "name": "govora",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "wallets:prepare": "node scripts/prepare-demo-wallets.mjs",
+    "seed:bradbury": "node scripts/seed-bradbury.mjs",
+    "smoke:bradbury": "node scripts/smoke-bradbury.mjs"
   },
   "dependencies": {
     "genlayer-js": "1.1.8",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "viem": "2.55.10"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "6.0.4",
