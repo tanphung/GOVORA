@@ -54,6 +54,6 @@ The live showcase contains four members, executed P-1, obligations-active P-2, a
 
 ## Review material
 
-Start with [submission notes](docs/SUBMISSION_NOTES.md), [demo script](docs/DEMO_SCRIPT.md), [build log](docs/BUILD_LOG.md), [architecture](docs/ARCHITECTURE.md), [validator design](docs/VALIDATOR_DESIGN.md), [threat model](docs/THREAT_MODEL.md), [test report](docs/TEST_REPORT.md), and [deployment guide](docs/DEPLOYMENT_GUIDE.md).
+Start with [submission notes](docs/SUBMISSION_NOTES.md), [frontend data provenance](docs/FRONTEND_DATA_PROVENANCE.md), [demo script](docs/DEMO_SCRIPT.md), [build log](docs/BUILD_LOG.md), [architecture](docs/ARCHITECTURE.md), [validator design](docs/VALIDATOR_DESIGN.md), [threat model](docs/THREAT_MODEL.md), [test report](docs/TEST_REPORT.md), and [deployment guide](docs/DEPLOYMENT_GUIDE.md).
 
 MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

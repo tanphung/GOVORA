@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Clarified frontend provenance: consensus text is rendered verbatim from contract state and deterministic routing is labeled separately.
+- Added full on-chain evidence evaluation rendering without generating conclusions from short outcome fields.
+- Removed product copy that implied validator-generated routing or active reputation derivation.
+
 ## 1.5.0 - 2026-08-11
 
 - Made governance category and staged-obligation routing deterministic on-chain.
