@@ -11,4 +11,4 @@
 9. Wait for the evaluation transaction to finalize before the founder initiates release. Then inspect the triggered child transaction; a parent receipt alone is not proof of payment.
 10. Use **Activity** and the explorer for the audit trail. Validator addresses, votes, models, appeals, or per-validator details are shown only when the actual receipt exposes them.
 
-The showcase includes an initial insufficient O-1 evidence result and a successful re-evaluation against official raw GenLayer documentation. Release remains locked while that successful evaluation receipt is accepted but not finalized.
+The showcase includes an initial insufficient O-1 evidence result and a successful re-evaluation against official raw GenLayer documentation. That evaluation has finalized; its release parent is accepted, while the child transfer remains pending and the UI does not report the tranche as paid.

@@ -16,4 +16,4 @@ Live state confirms three signing wallets, Anika-to-Minh delegation, weight-two 
 
 O-1 produced two real web adjudications. The initial page render lacked the required Bradbury line, so validators stored `NEEDS_EVIDENCE / INSUFFICIENT`. The remediated raw official source contains the Bradbury faucet row; validators stored `COMPLETED / PASS`, extracted fact, and rationale. The frontend renders these contract fields verbatim. The successful evaluation receipt remains accepted, so the UI locks release and there is no child payment transaction.
 
-Total observed founder outflow remained below the user-approved `0.2 GEN` ceiling; the last recorded value was approximately `0.0911 GEN`. The Vite build emits a non-failing bundle-size warning above 500 kB.
+Total observed founder outflow remained below the user-approved `0.2 GEN` ceiling; the last recorded value was approximately `0.09781 GEN`. The Vite build emits a non-failing bundle-size warning above 500 kB.

@@ -17,4 +17,5 @@ export const SHOWCASE_TRANSACTIONS: ShowcaseTransaction[] = [
   { hash: "0x26c97bb1539f25d0a3d71444ef7daec1c8e726468b0288930c725bb9b3c9d8ac", label: "O-1 initial evidence verdict: insufficient", actor: "0x49A031EA660fbD74555466Cf99d35C135336AA17", relatedId: "O-1" },
   { hash: "0xafaa2d6a72c672e6468f27d3aad14abde7afab60e43c6d2ab07c0c07bfdcb0bb", label: "Anika remediates O-1 evidence source", actor: "0xDeBb2FF8cB7b55006336bD6F3525b4009b1535FC", relatedId: "O-1" },
   { hash: "0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad", label: "O-1 independent web re-evaluation: pass", actor: "0x49A031EA660fbD74555466Cf99d35C135336AA17", relatedId: "O-1" },
+  { hash: "0x41bfee9858a5641163d537e90336421f466f535d22bd3bcc3f8282ab84457459", label: "Founder releases finalized O-1 tranche", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b", relatedId: "O-1" },
 ];

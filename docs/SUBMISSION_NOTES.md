@@ -6,7 +6,7 @@ The v1.6 submission deployment is `0x820B8a56Da5481B9e024D02391af86129F07a64B` o
 
 The showcase uses three real signing wallets: founder, Anika (builder/proposer), and Minh (delegate/voter). Anika delegates to Minh, who casts weight-two votes; the founder casts the third vote. P-1 is executed. P-2 reserves `0.004 GEN` as two proposal-specific `0.002 GEN` obligations from a deliberately small `0.006 GEN` treasury.
 
-O-1 demonstrates substantive web consensus. The first fetched page produced `NEEDS_EVIDENCE / INSUFFICIENT`. Anika replaced it with the official raw GenLayer documentation; the independent re-evaluation produced `COMPLETED / PASS`, an extracted fact, and rationale stored by the contract. The frontend renders those exact fields and receipt lifecycle. The successful evaluation is accepted but not finalized, so release remains locked and no payout is claimed.
+O-1 demonstrates substantive web consensus. The first fetched page produced `NEEDS_EVIDENCE / INSUFFICIENT`. Anika replaced it with the official raw GenLayer documentation; the independent re-evaluation produced `COMPLETED / PASS`, an extracted fact, and rationale stored by the contract. The frontend renders those exact fields and receipt lifecycle. After that evaluation finalized, the founder submitted the release. Its parent is accepted and the contract reports `RELEASE_PENDING_CHILD_TX`; no completed payout is claimed until the child transfer finalizes.
 
 Current limitations:
 

@@ -8,6 +8,7 @@ const hashes = {
   p2Review: "0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b",
   insufficientEvaluation: "0x26c97bb1539f25d0a3d71444ef7daec1c8e726468b0288930c725bb9b3c9d8ac",
   completedEvaluation: "0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad",
+  release: "0x41bfee9858a5641163d537e90336421f466f535d22bd3bcc3f8282ab84457459",
 };
 const client = createClient({ chain: testnetBradbury });
 const parse = raw => JSON.parse(raw);
@@ -30,10 +31,10 @@ assert(proposalIds.length === 2 && p1.status === "EXECUTED" && p2.status === "OB
 assert(p1.for === "3" && p2.for === "3", "delegated and founder votes");
 assert(parse(p1.review).decision === "COMPLIANT" && parse(p2.review).decision === "COMPLIANT", "real review state");
 assert(BigInt(dao.treasury.deposited) === 6_000_000_000_000_000n, "small treasury deposit");
-assert(BigInt(dao.treasury.reserved) === 4_000_000_000_000_000n, "reserved two-tranche grant");
+assert(BigInt(dao.treasury.reserved) === 2_000_000_000_000_000n && BigInt(dao.treasury.released) === 2_000_000_000_000_000n, "release accounting moved one tranche while child finality remains explicit");
 assert(obligations.length === 2 && obligations.reduce((sum, item) => sum + BigInt(item.obligation.amount), 0n) === 4_000_000_000_000_000n, "exact grant tranches");
 assert(obligations[0].evaluation.outcome === "COMPLETED" && obligations[0].evaluation.criterion_result === "PASS", "live fetched evidence verdict");
-assert(obligations[0].obligation.state === "COMPLETED_PENDING_FINALIZATION", "release remains finality-gated");
+assert(["RELEASE_PENDING_CHILD_TX", "RELEASED"].includes(obligations[0].obligation.state), "release lifecycle is contract-derived");
 assert(activity.some(item => item.kind === "OBLIGATION_EVALUATED" && item.detail.includes("NEEDS_EVIDENCE")), "insufficient evidence history retained");
 assert(activity.some(item => item.kind === "OBLIGATION_EVALUATED" && item.detail.includes("COMPLETED")), "remediated evidence history retained");
 assert(Object.values(receipts).every(receipt => receipt.txExecutionResultName === "FINISHED_WITH_RETURN"), "all representative successful executions");

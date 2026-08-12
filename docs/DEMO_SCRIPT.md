@@ -7,4 +7,4 @@
 5. In P-2, show two proposal-specific milestone criteria and two `0.002 GEN` tranches. The treasury is only `0.006 GEN`, of which `0.004 GEN` is reserved.
 6. Open **Obligations**. Show O-1's official raw evidence URL and stored `COMPLETED / PASS`, extracted fact, and rationale. Explain that the UI creates none of this prose.
 7. Open **Activity**. Show the earlier `O-1 NEEDS_EVIDENCE` event followed by the remediated `O-1 COMPLETED` event. Open both real evaluation receipts.
-8. Point out the finality lock: the successful evaluation is `ACCEPTED / FINISHED_WITH_RETURN`, not finalized. No release button appears and no payment is claimed.
+8. Point out the two-stage settlement: the evaluation finalized, then the release parent became `ACCEPTED / FINISHED_WITH_RETURN`. The obligation remains `RELEASE_PENDING_CHILD_TX`, so no completed payment is claimed yet.

@@ -42,7 +42,7 @@ Only public browser configuration belongs in `.env.local`. Never place a private
 
 Explorer: [contract](https://explorer-bradbury.genlayer.com/address/0x820B8a56Da5481B9e024D02391af86129F07a64B), [deployment](https://explorer-bradbury.genlayer.com/tx/0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3), [P-1 review](https://explorer-bradbury.genlayer.com/tx/0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c), [P-2 review](https://explorer-bradbury.genlayer.com/tx/0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b), [O-1 evaluation](https://explorer-bradbury.genlayer.com/tx/0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad).
 
-The live showcase uses three real signing wallets. Anika proposes and delegates to Minh; Minh votes with weight two and triggers validator reviews; the founder supplies a third vote and executes. P-2 reserves two `0.002 GEN` obligations from a `0.006 GEN` treasury. O-1 first produced a real `NEEDS_EVIDENCE / INSUFFICIENT` verdict, then passed after its source was remediated to the official raw documentation. Its evaluation is accepted but not finalized, so payout remains locked.
+The live showcase uses three real signing wallets. Anika proposes and delegates to Minh; Minh votes with weight two and triggers validator reviews; the founder supplies a third vote and executes. P-2 reserves two `0.002 GEN` obligations from a `0.006 GEN` treasury. O-1 first produced a real `NEEDS_EVIDENCE / INSUFFICIENT` verdict, then passed after its source was remediated to the official raw documentation. Its evaluation finalized, and the release parent is now accepted with the payout child transaction still pending.
 
 ## Known limitations
 
