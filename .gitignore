@@ -8,3 +8,5 @@ artifacts/
 .env
 .env.local
 deployments/*.private.json
+
+.vercel
