@@ -32,6 +32,8 @@ type Review = {
   applied_clauses?: string;
   blocking_issues?: string;
   rationale?: string;
+  consensus_fields?: string;
+  leader_analysis_fields?: string;
   requires_obligations?: boolean;
   procedure?: { quorum_bps: number; approval_bps: number; rounds: number };
 };
@@ -39,18 +41,18 @@ type Proposal = {
   id: string; title: string; description: string; type: string; action: string;
   proposer: string; recipient: string; amount: string; milestones: string;
   milestone_criteria: string[]; constitution_version: string; created_at?: string;
-  status: string; review: Review; round: string; for: string; against: string; abstain: string;
+  status: string; review: Review; round: string; eligible_snapshot: string; for: string; against: string; abstain: string;
 };
 type Member = { address: string; display_name: string; roles: string; reputation: number };
-type EvidenceEvaluation = { outcome?: string; criterion_result?: string; extracted_fact?: string; rationale?: string };
+type EvidenceEvaluation = { outcome?: string; criterion_result?: string; evidence_excerpt?: string; rationale?: string; failure_category?: string; source_url?: string; consensus_fields?: string; leader_analysis_fields?: string };
 type Obligation = {
   id: string; proposal_id: string; beneficiary: string; amount: string; criteria: string;
-  state: string; evidence_url: string; claimed_at?: string; evaluation: EvidenceEvaluation;
+  state: string; evidence_url: string; claimed_at?: string; release_semantics?: string; evaluation: EvidenceEvaluation;
 };
 type Activity = { kind: string; detail: string; actor: string; timestamp: string };
 type AppData = { dao: Dao; constitution: Constitution; proposals: Proposal[]; members: Member[]; obligations: Obligation[]; activity: Activity[] };
 type Notice = { tone: "success" | "error" | "info"; message: string; tx?: string };
-type ReceiptRecord = ShowcaseTransaction & ReceiptOutcome & { consensus: string; children: string[] };
+type ReceiptRecord = ShowcaseTransaction & ReceiptOutcome & { consensus: string };
 
 function parse<T>(raw: unknown, fallback: T): T {
   try { return typeof raw === "string" ? JSON.parse(raw) as T : fallback; }
@@ -99,7 +101,7 @@ async function readGovora(): Promise<AppData> {
       action: record.action || "", proposer: record.proposer || "", recipient: record.recipient || "", amount: record.amount || "0",
       milestones: record.milestones || "0", milestone_criteria: Array.isArray(record.milestone_criteria) ? record.milestone_criteria : [],
       constitution_version: record.constitution_version || "", created_at: record.created_at, status: outer.status || "UNKNOWN",
-      review: parse<Review>(outer.review, {}), round: outer.round || "0", for: outer.for || "0", against: outer.against || "0", abstain: outer.abstain || "0",
+      review: parse<Review>(outer.review, {}), round: outer.round || "0", eligible_snapshot: outer.eligible_snapshot || "0", for: outer.for || "0", against: outer.against || "0", abstain: outer.abstain || "0",
     };
   }));
   const members = await Promise.all(memberIds.map(async (address): Promise<Member> => ({
@@ -160,11 +162,7 @@ function App() {
       try {
         const receipt: any = await readClient.getTransaction({ hash: item.hash as any });
         const outcome = classifyReceipt(receipt);
-        let children: string[] = [];
-        if (item.label.toLowerCase().includes("release")) {
-          try { children = await readClient.getTriggeredTransactionIds({ hash: item.hash as any }); } catch { /* child index unavailable */ }
-        }
-        return { ...item, ...outcome, consensus: String(receipt.resultName ?? receipt.result_name ?? "PENDING"), children } as ReceiptRecord;
+        return { ...item, ...outcome, consensus: String(receipt.resultName ?? receipt.result_name ?? "PENDING") } as ReceiptRecord;
       } catch { return null; }
     }));
     setReceipts(verified.filter((item): item is ReceiptRecord => item !== null));
@@ -290,7 +288,7 @@ function Proposals({ data, submit, write }: { data: AppData | null; submit: (eve
     </form></details>
     <div className="stack">{data?.proposals.slice().reverse().map(proposal => <article className="proposal" key={proposal.id}>
       <div className="proposal-top"><div><span className="proposal-id">{proposal.id} · {proposal.type}</span><h2>{proposal.title}</h2></div><Pill value={proposal.status}>{proposal.status.replaceAll("_", " ")}</Pill></div>
-      <p>{proposal.description}</p><div className="proposal-meta"><span>Proposer <CopyAddress value={proposal.proposer} /></span><span>Round <b>{proposal.round}</b></span><span>Votes <b>{proposal.for} for · {proposal.against} against · {proposal.abstain} abstain</b></span><span>Budget <b>{gen(proposal.amount)} GEN</b></span></div>
+      <p>{proposal.description}</p><div className="proposal-meta"><span>Proposer <CopyAddress value={proposal.proposer} /></span><span>Round <b>{proposal.round}</b></span><span>Eligible snapshot <b>{proposal.eligible_snapshot}</b></span><span>Votes <b>{proposal.for} for · {proposal.against} against · {proposal.abstain} abstain</b></span><span>Budget <b>{gen(proposal.amount)} GEN</b></span></div>
       {proposal.milestone_criteria.length > 0 && <div className="criteria"><b>Binding milestone criteria</b>{proposal.milestone_criteria.map((item, index) => <span key={item}>{index + 1}. {item}</span>)}</div>}
       {proposal.review.decision && <ReviewOutput proposal={proposal} />}
       <div className="row-actions">{["DRAFT", "NEEDS_REVISION"].includes(proposal.status) && <button onClick={() => void act("submit_for_review", proposal.id)}>Submit validator review</button>}{["CONSTITUTION_COMPLIANT", "ROUND_PASSED"].includes(proposal.status) && <button onClick={() => void act("open_voting", proposal.id)}>Open voting</button>}{proposal.status === "VOTING_ACTIVE" && <><button onClick={() => void act("cast_vote", proposal.id, ["FOR"])}>Vote for</button><button onClick={() => void act("cast_vote", proposal.id, ["AGAINST"])}>Vote against</button><button onClick={() => void act("close_voting", proposal.id)}>Close voting</button></>}{proposal.status === "PASSED" && <button onClick={() => void act("execute_proposal", proposal.id)}>Execute proposal</button>}</div>
@@ -301,7 +299,7 @@ function Proposals({ data, submit, write }: { data: AppData | null; submit: (eve
 function ReviewOutput({ proposal }: { proposal: Proposal }) {
   const review = proposal.review;
   const receipt = SHOWCASE_TRANSACTIONS.find(item => item.relatedId === proposal.id && item.label.toLowerCase().includes("review"));
-  return <div className="validator-output"><div className="validator-head"><span>GenLayer validator output</span><Pill value={review.decision || "PENDING"}>{review.decision}</Pill></div><div className="validator-grid"><div><small>Rationale</small><p>{review.rationale || "No rationale stored."}</p></div><div><small>Applied clauses</small><p>{review.applied_clauses || "No clause text stored."}</p></div>{review.blocking_issues && <div><small>Blocking issues</small><p>{review.blocking_issues}</p></div>}</div><div className="route"><span>Contract route <b>{review.category}</b></span><span>Obligations <b>{review.requires_obligations ? "Required" : "Not required"}</b></span><span>Quorum <b>{bps(review.procedure?.quorum_bps)}</b></span><span>Approval <b>{bps(review.procedure?.approval_bps)}</b></span></div><small className="provenance">Verbatim `get_proposal` fields. The UI adds no conclusion.</small>{receipt && <a className="link" href={`${explorer}/tx/${receipt.hash}`} target="_blank" rel="noreferrer">Verify consensus receipt ↗</a>}</div>;
+  return <div className="validator-output"><div className="validator-head"><span>GenLayer constitutional consensus</span><Pill value={review.decision || "PENDING"}>{review.decision}</Pill></div><div className="validator-grid"><div><small>Leader rationale stored by contract</small><p>{review.rationale || "No rationale stored."}</p></div><div><small>Leader-applied clauses</small><p>{review.applied_clauses || "No clause text stored."}</p></div>{review.blocking_issues && <div><small>Leader blocking issues</small><p>{review.blocking_issues}</p></div>}</div><div className="route"><span>Consensus fields <b>{review.consensus_fields || "decision|category|requires_obligations"}</b></span><span>Contract route <b>{review.category}</b></span><span>Obligations <b>{review.requires_obligations ? "Required" : "Not required"}</b></span><span>Quorum <b>{bps(review.procedure?.quorum_bps)}</b></span><span>Approval <b>{bps(review.procedure?.approval_bps)}</b></span></div><small className="provenance">Rendered verbatim from `get_proposal`. Validators independently compare the decision; narrative fields are explicitly identified as leader analysis, never frontend-authored consensus.</small>{receipt && <a className="link" href={`${explorer}/tx/${receipt.hash}`} target="_blank" rel="noreferrer">Verify consensus receipt ↗</a>}</div>;
 }
 
 function Obligations({ data, receipts, write }: { data: AppData | null; receipts: ReceiptRecord[]; write: (name: string, args?: any[], value?: bigint, relatedId?: string) => Promise<void> }) {
@@ -309,11 +307,11 @@ function Obligations({ data, receipts, write }: { data: AppData | null; receipts
     <div className="proposal-top"><div><span className="proposal-id">{item.id} · {item.proposal_id}</span><h2>{item.criteria}</h2></div><Pill value={item.state}>{item.state.replaceAll("_", " ")}</Pill></div><div className="proposal-meta"><span>Tranche <b>{gen(item.amount)} GEN</b></span><span>Beneficiary <CopyAddress value={item.beneficiary} /></span>{item.claimed_at && <span>Claimed <b>{formatTime(item.claimed_at)}</b></span>}</div>
     {item.evidence_url && <a className="evidence-link" href={item.evidence_url} target="_blank" rel="noreferrer"><span>Public evidence</span><b>{item.evidence_url}</b><i>↗</i></a>}{item.evaluation.outcome && <EvidenceOutput evaluation={item.evaluation} />}
     {["PENDING", "NEEDS_EVIDENCE"].includes(item.state) && <form className="claim-form" onSubmit={event => { event.preventDefault(); void write("claim_obligation", [item.id, String(new FormData(event.currentTarget).get("url"))], 0n, item.id); }}><label>Stable evidence URL<input name="url" type="url" required placeholder="https://github.com/…" /></label><button>Claim milestone</button></form>}
-    <div className="row-actions">{item.state === "CLAIMED" && <button onClick={() => void write("evaluate_obligation", [item.id], 0n, item.id)}>Run validator evaluation</button>}{item.state === "COMPLETED_PENDING_FINALIZATION" && (() => { const evaluationReceipt = receipts.find(receipt => receipt.relatedId === item.id && receipt.label.toLowerCase().includes("evaluation") && receipt.execution === "FINISHED_WITH_RETURN"); return evaluationReceipt?.lifecycle === "FINALIZED" ? <button onClick={() => void write("release_obligation", [item.id], 0n, item.id)}>Release finalized tranche</button> : <span className="finality-lock">Release locked · evaluation receipt {evaluationReceipt?.lifecycle || "loading"}</span>; })()}</div>
+    <div className="row-actions">{item.state === "CLAIMED" && <button onClick={() => void write("evaluate_obligation", [item.id], 0n, item.id)}>Run validator evaluation</button>}{item.state === "COMPLETED_PENDING_FINALIZATION" && (() => { const evaluationReceipt = receipts.find(receipt => receipt.relatedId === item.id && receipt.label.toLowerCase().includes("evaluation") && receipt.execution === "FINISHED_WITH_RETURN"); return evaluationReceipt?.lifecycle === "FINALIZED" ? <button onClick={() => void write("release_obligation", [item.id], 0n, item.id)}>Commit EOA transfer at finality</button> : <span className="finality-lock">Release locked · evaluation receipt {evaluationReceipt?.lifecycle || "loading"}</span>; })()}{item.state === "RELEASE_COMMITTED_ON_FINALIZATION" && (() => { const releaseReceipt = receipts.find(receipt => receipt.relatedId === item.id && receipt.label.toLowerCase().includes("release")); return <span className="finality-lock">EOA transfer · parent {releaseReceipt?.lifecycle || "receipt loading"} · {releaseReceipt?.execution || "execution loading"}</span>; })()}</div>
   </article>) || <Empty title="No obligations indexed">Passed grants create independently releasable milestone tranches.</Empty>}</div></>;
 }
 function EvidenceOutput({ evaluation }: { evaluation: EvidenceEvaluation }) {
-  return <div className="validator-output evidence"><div className="validator-head"><span>GenLayer evidence verdict</span><Pill value={evaluation.outcome || "PENDING"}>{evaluation.outcome}</Pill></div><div className="validator-grid"><div><small>Criterion result</small><p>{evaluation.criterion_result}</p></div><div><small>Extracted fact</small><p>{evaluation.extracted_fact}</p></div><div className="wide"><small>Rationale</small><p>{evaluation.rationale}</p></div></div><small className="provenance">Verbatim `get_obligation` evaluation. Validators independently fetch the URL and compare the material verdict pair; the frontend does not infer evidence conclusions.</small></div>;
+  return <div className="validator-output evidence"><div className="validator-head"><span>GenLayer evidence consensus</span><Pill value={evaluation.outcome || "PENDING"}>{evaluation.outcome}</Pill></div><div className="validator-grid"><div><small>Consensus criterion result</small><p>{evaluation.criterion_result}</p></div><div><small>Leader source-backed verbatim excerpt</small><p>{evaluation.evidence_excerpt}</p></div><div className="wide"><small>Leader rationale stored by contract</small><p>{evaluation.rationale}</p></div></div><div className="route"><span>Consensus fields <b>{evaluation.consensus_fields || "outcome|criterion_result"}</b></span>{evaluation.failure_category && <span>Failure category <b>{evaluation.failure_category}</b></span>}</div><small className="provenance">Rendered verbatim from `get_obligation`. Leader execution rejects excerpts absent from its fetched source; validators independently fetch and derive the material outcome/result. Excerpt and rationale are stored leader analysis, never frontend-authored consensus.</small></div>;
 }
 
 function Members({ data, wallet, member, write }: { data: AppData | null; wallet: string; member?: Member; write: (name: string, args?: any[], value?: bigint, relatedId?: string) => Promise<void> }) {
@@ -329,7 +327,7 @@ function ActivityLedger({ data, receipts }: { data: AppData | null; receipts: Re
 }
 function ReceiptTable({ receipts }: { receipts: ReceiptRecord[] }) {
   if (!receipts.length) return <div className="skeleton-list"><i /><i /><i /></div>;
-  return <div className="receipt-table">{receipts.map(item => <article key={item.hash}><div><span className="tx-icon">↗</span><div><b>{item.label}</b><a href={`${explorer}/tx/${item.hash}`} target="_blank" rel="noreferrer">{short(item.hash)}</a></div></div><span>{item.relatedId || "Network"}</span><CopyAddress value={item.actor} /><div className="receipt-status"><Pill value={item.lifecycle}>{item.lifecycle}</Pill><small>{item.execution} · {item.consensus}{item.children.length ? ` · ${item.children.length} child tx` : ""}</small></div></article>)}</div>;
+  return <div className="receipt-table">{receipts.map(item => <article key={item.hash}><div><span className="tx-icon">↗</span><div><b>{item.label}</b><a href={`${explorer}/tx/${item.hash}`} target="_blank" rel="noreferrer">{short(item.hash)}</a></div></div><span>{item.relatedId || "Network"}</span><CopyAddress value={item.actor} /><div className="receipt-status"><Pill value={item.lifecycle}>{item.lifecycle}</Pill><small>{item.execution} · {item.consensus}</small></div></article>)}</div>;
 }
 
 function ConstitutionView({ data }: { data: AppData | null }) {

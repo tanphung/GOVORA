@@ -1,23 +1,24 @@
 {
-  "status": "VERIFIED_ACCEPTED_WITH_FINALITY_PENDING",
-  "version": "1.6.0",
+  "status": "VERIFIED_ACCEPTED_FINALITY_PENDING",
+  "version": "1.7.3",
   "network": "testnet-bradbury",
   "chainId": 4221,
   "deployer": "0xe78def025ce53c9b46ac56cf19f720391119fa5b",
-  "contractAddress": "0x820B8a56Da5481B9e024D02391af86129F07a64B",
-  "deploymentTransaction": "0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3",
+  "contractAddress": "0x18DE1b250c7d36652eCa312B3779d3347BF17c9d",
+  "deploymentTransaction": "0xe62932ff84a6f842f2345aed6b0af9d183f763b8781cbaaebe3689fd5d5c1992",
   "deploymentCommand": "node scripts/deploy-bradbury.mjs",
-  "lifecycleStatus": "FINALIZED",
+  "lifecycleStatus": "ACCEPTED",
   "executionResult": "FINISHED_WITH_RETURN",
   "consensusResult": "AGREE",
   "budget": {
     "maximumGEN": "0.2",
+    "v17IncrementalMaximumGEN": "0.07",
     "balanceBeforeAllBradburyWorkGEN": "23.5836883742621065",
-    "latestObservedOutflowGEN": "0.09781037241071004",
+    "balanceAfterV17DeploymentGEN": "23.46107384235015975",
+    "latestObservedOutflowGEN": "0.12261453191194675",
     "withinBudget": true,
-    "demoWalletTargetGENEach": "0.003",
-    "treasuryDepositGEN": "0.006",
-    "grantReservedGEN": "0.004"
+    "treasuryDepositGEN": "0.003",
+    "grantReservedGEN": "0.002"
   },
   "actors": {
     "founder": "0xe78def025ce53c9b46ac56cf19f720391119fa5b",
@@ -26,44 +27,48 @@
   },
   "verified": {
     "schema": true,
-    "schemaMethodCount": 20,
+    "schemaMethodCount": 21,
     "source": true,
     "getDaoView": true,
-    "frontendConfigured": true,
-    "productionBuild": true,
     "deploymentReceiptExecution": true,
-    "multiWalletState": true,
-    "postDeploymentSmoke": true
+    "multiWalletState": false,
+    "postDeploymentSmoke": false
   },
-  "showcase": {
-    "members": 3,
-    "p1": { "id": "P-1", "status": "EXECUTED", "votesFor": "3", "reviewTransaction": "0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c" },
-    "p2": { "id": "P-2", "status": "OBLIGATIONS_ACTIVE", "votesFor": "3", "reviewTransaction": "0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b" },
-    "o1": {
-      "state": "RELEASE_PENDING_CHILD_TX",
-      "initialInsufficientEvaluation": "0x26c97bb1539f25d0a3d71444ef7daec1c8e726468b0288930c725bb9b3c9d8ac",
-      "remediatedClaim": "0xafaa2d6a72c672e6468f27d3aad14abde7afab60e43c6d2ab07c0c07bfdcb0bb",
-      "completedEvaluation": "0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad",
-      "completedEvaluationLifecycle": "FINALIZED",
-      "completedEvaluationExecution": "FINISHED_WITH_RETURN",
-      "verdict": "COMPLETED",
-      "criterionResult": "PASS",
-      "releaseTransaction": "0x41bfee9858a5641163d537e90336421f466f535d22bd3bcc3f8282ab84457459",
-      "releaseLifecycle": "ACCEPTED",
-      "releaseExecution": "FINISHED_WITH_RETURN",
-      "releaseReason": "Parent release is accepted; payout remains pending until its child transfer finalizes."
-    },
-    "o2": { "state": "PENDING" }
-  },
+  "showcase": {},
   "supersededDeployments": [
-    { "version": "1.5.0", "contractAddress": "0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940", "transaction": "0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f", "reason": "Superseded by proposal-specific milestone criteria, semantic verdict-pair validation, multi-wallet showcase, and receipt-ledger UI." }
+    {
+      "version": "1.7.2",
+      "contractAddress": "0xCA7DbEefB277246c71Ed9B7d9e46d475Ac4c1CAb",
+      "transaction": "0x7125ee6da377c6e6f6e609892e2edc80d8999e4ef1f8e775105ea312cff971bf",
+      "reason": "Superseded after Bradbury showed TreeMap-derived string identities still crossing into the nondeterministic sub-VM; v1.7.3 materializes plain UTF-8 strings first."
+    },
+    {
+      "version": "1.7.1",
+      "contractAddress": "0x6580C293a17dEf380925429129A08202EfaF6718",
+      "transaction": "0x1aa9d0382030af71d18dba6777c3e1667c24efbe49e4f52bb3f7c5d9b8794320",
+      "reason": "Superseded after Bradbury runtime showed nested nondeterministic helper serialization still produced storage_changes before web execution; v1.7.2 uses module-level pure helpers."
+    },
+    {
+      "version": "1.7.0",
+      "contractAddress": "0x49A6AD816c140894f1cDa3aB06A1109732D8aad3",
+      "transaction": "0xce44a62945c142b1fe6080eedb642ae6aa32bd838e2694ed548783285f00da79",
+      "reason": "Superseded after Bradbury debug trace exposed a nondeterministic closure capturing contract storage before web or LLM execution; v1.7.1 replaces it with pure local validation."
+    },
+    {
+      "version": "1.6.0",
+      "contractAddress": "0x820B8a56Da5481B9e024D02391af86129F07a64B",
+      "transaction": "0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3",
+      "reason": "Superseded by immutable voting snapshots, long-cycle delegation protection, source-backed evidence excerpts, explicit leader-analysis provenance, and correct EOA finality semantics."
+    },
+    {
+      "version": "1.5.0",
+      "contractAddress": "0x445BaC61B9F4aC611df2B5B2F7F0CcDe46C47940",
+      "transaction": "0x181c16f8d0f411daa9ebbf0a22b53f8799e45be890b1bfa796220a116f487d2f",
+      "reason": "Historical deployment retained for auditability."
+    }
   ],
   "explorer": {
-    "contract": "https://explorer-bradbury.genlayer.com/address/0x820B8a56Da5481B9e024D02391af86129F07a64B",
-    "deployment": "https://explorer-bradbury.genlayer.com/tx/0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3",
-    "p1Review": "https://explorer-bradbury.genlayer.com/tx/0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c",
-    "p2Review": "https://explorer-bradbury.genlayer.com/tx/0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b",
-    "completedEvidenceEvaluation": "https://explorer-bradbury.genlayer.com/tx/0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad",
-    "release": "https://explorer-bradbury.genlayer.com/tx/0x41bfee9858a5641163d537e90336421f466f535d22bd3bcc3f8282ab84457459"
+    "contract": "https://explorer-bradbury.genlayer.com/address/0x18DE1b250c7d36652eCa312B3779d3347BF17c9d",
+    "deployment": "https://explorer-bradbury.genlayer.com/tx/0xe62932ff84a6f842f2345aed6b0af9d183f763b8781cbaaebe3689fd5d5c1992"
   }
 }

@@ -112,7 +112,7 @@ def test_evidence_verdict_requires_semantically_consistent_pair(direct_deploy):
     complete = {
         "outcome": "COMPLETED",
         "criterion_result": "PASS",
-        "extracted_fact": "The release is publicly visible.",
+        "evidence_excerpt": "The release is publicly visible.",
         "rationale": "The fetched evidence directly satisfies the criterion.",
     }
     fabricated_pair = {**complete, "criterion_result": "FAIL"}
@@ -182,7 +182,11 @@ def test_proposal_lifecycle_prevents_duplicate_votes(direct_vm, direct_deploy, d
 
     # Direct tests deliberately do not exercise LLM consensus. Simulate the
     # deterministic post-review state only through the public workflow in integration tests.
-    dao.proposal_status[proposal_id] = "VOTING_ACTIVE"
+    dao.proposal_reviews[proposal_id] = json.dumps(
+        {"category": "STANDARD", "procedure": {"quorum_bps": 2000, "approval_bps": 5001, "rounds": 1}}
+    )
+    dao.proposal_status[proposal_id] = "CONSTITUTION_COMPLIANT"
+    dao.open_voting(proposal_id)
     dao.cast_vote(proposal_id, "FOR")
     with direct_vm.expect_revert("Duplicate vote"):
         dao.cast_vote(proposal_id, "FOR")
@@ -221,16 +225,75 @@ def test_delegation_adds_weight_and_quorum_is_enforced(direct_vm, direct_deploy,
         {"category": "STANDARD", "procedure": {"quorum_bps": 2000, "approval_bps": 5001, "rounds": 1}}
     )
     dao.proposal_status[proposal_id] = "CONSTITUTION_COMPLIANT"
-    dao.open_voting(proposal_id)
-
     direct_vm.sender = direct_bob
     dao.set_delegation(address_hex(direct_charlie))
+    direct_vm.sender = dao.owner
+    dao.open_voting(proposal_id)
     direct_vm.sender = direct_charlie
     dao.cast_vote(proposal_id, "FOR")
     assert json.loads(dao.get_proposal(proposal_id))["for"] == "2"
 
     direct_vm.sender = dao.owner
     dao.close_voting(proposal_id)
+    assert dao.proposal_status[proposal_id] == "PASSED"
+
+
+def test_round_snapshot_prevents_revoke_double_count(direct_vm, direct_deploy, direct_bob, direct_charlie):
+    dao = deploy_govora(direct_deploy)
+    dao.add_member(address_hex(direct_bob), "Bob", "MEMBER|VOTER")
+    dao.add_member(address_hex(direct_charlie), "Charlie", "MEMBER|VOTER")
+    proposal_id = dao.create_proposal(
+        "Snapshot delegated voting power",
+        "Prove that voting power cannot be counted twice after delegation changes mid-round.",
+        "GENERAL", "Snapshot voting power", "", 0, 0, "[]",
+    )
+    dao.proposal_reviews[proposal_id] = json.dumps(
+        {"category": "STANDARD", "procedure": {"quorum_bps": 2000, "approval_bps": 5001, "rounds": 1}}
+    )
+    dao.proposal_status[proposal_id] = "CONSTITUTION_COMPLIANT"
+    direct_vm.sender = direct_bob
+    dao.set_delegation(address_hex(direct_charlie))
+    direct_vm.sender = dao.owner
+    dao.open_voting(proposal_id)
+    direct_vm.sender = direct_charlie
+    dao.cast_vote(proposal_id, "FOR")
+    direct_vm.sender = direct_bob
+    dao.revoke_delegation()
+    with direct_vm.expect_revert("Voting power was delegated when this round opened"):
+        dao.cast_vote(proposal_id, "FOR")
+    assert json.loads(dao.get_proposal(proposal_id))["for"] == "2"
+
+
+def test_long_delegation_cycle_is_rejected(direct_vm, direct_deploy, direct_bob, direct_charlie):
+    dao = deploy_govora(direct_deploy)
+    dao.add_member(address_hex(direct_bob), "Bob", "MEMBER|VOTER")
+    dao.add_member(address_hex(direct_charlie), "Charlie", "MEMBER|VOTER")
+    dao.set_delegation(address_hex(direct_bob))
+    direct_vm.sender = direct_bob
+    dao.set_delegation(address_hex(direct_charlie))
+    direct_vm.sender = direct_charlie
+    with direct_vm.expect_revert("Delegation cycle detected"):
+        founder = dao.owner.as_hex
+        dao.set_delegation(founder if founder.startswith("0x") else "0x" + founder)
+
+
+def test_round_quorum_uses_eligible_snapshot(direct_vm, direct_deploy, direct_bob):
+    dao = deploy_govora(direct_deploy)
+    proposal_id = dao.create_proposal(
+        "Freeze eligible voter quorum",
+        "Ensure membership added after voting opens cannot change the current round denominator.",
+        "GENERAL", "Snapshot quorum", "", 0, 0, "[]",
+    )
+    dao.proposal_reviews[proposal_id] = json.dumps(
+        {"category": "STANDARD", "procedure": {"quorum_bps": 10000, "approval_bps": 5001, "rounds": 1}}
+    )
+    dao.proposal_status[proposal_id] = "CONSTITUTION_COMPLIANT"
+    dao.open_voting(proposal_id)
+    dao.add_member(address_hex(direct_bob), "Late Bob", "MEMBER|VOTER")
+    dao.cast_vote(proposal_id, "FOR")
+    dao.close_voting(proposal_id)
+    result = json.loads(dao.get_proposal(proposal_id))
+    assert result["eligible_snapshot"] == "1"
     assert dao.proposal_status[proposal_id] == "PASSED"
 
 

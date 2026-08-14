@@ -1,6 +1,6 @@
 {
   "name": "govora",
-  "version": "1.6.0",
+  "version": "1.7.4",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "wallets:prepare": "node scripts/prepare-demo-wallets.mjs",
-    "seed:bradbury": "node scripts/seed-bradbury.mjs",
+    "seed:bradbury": "node scripts/seed-bradbury-v17.mjs",
     "smoke:bradbury": "node scripts/smoke-bradbury.mjs"
   },
   "dependencies": {

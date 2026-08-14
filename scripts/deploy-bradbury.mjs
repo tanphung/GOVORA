@@ -9,7 +9,7 @@ const constructorArgs = [
   "Govora Showcase",
   "GOV",
   "A public Bradbury DAO demonstrating constitution-driven accountable execution.",
-  "Govora Showcase Constitution v1. Large grants must use staged payments and independently verifiable public evidence. Constitution amendments require a supermajority and two voting rounds. Emergency powers are narrowly scoped and expire. Public deliverables must remain accessible.",
+  "Govora Showcase Constitution v1.7. Clause 1: funded grants must use staged milestone payments and independently verifiable public evidence. Clause 2: validator judgments never replace deterministic member voting or treasury controls. Clause 3: constitution amendments require a supermajority and two voting rounds. Clause 4: emergency powers are narrowly scoped and expire. Clause 5: public deliverables must remain accessible.",
 ];
 
 function loadEnv(file) {
@@ -76,7 +76,7 @@ console.log(JSON.stringify({ event: "DEPLOY_SUBMITTED", hash, deployer: account.
 
 const nonceAfter = await client.getCurrentNonce({ address: account.address });
 if (nonceAfter <= nonceBefore) {
-  throw new Error("Deployment hash returned but account nonce did not advance");
+  console.warn(JSON.stringify({ event: "NONCE_INDEX_PENDING", hash, nonceBefore, nonceAfter }));
 }
 
 let receipt = await client.waitForTransactionReceipt({
