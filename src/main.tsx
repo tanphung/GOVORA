@@ -251,7 +251,7 @@ function App() {
         {page === "Constitution" && <ConstitutionView data={data} />}
       </>}
     </main>
-    <footer><span>Govora v1.6 · Public Bradbury state</span><span>Frontend renders contract views and fetched receipts only.</span></footer>
+    <footer><span>Govora v1.7.4 · Public Bradbury state</span><span>Frontend renders contract views and fetched receipts only.</span></footer>
   </div>;
 }
 

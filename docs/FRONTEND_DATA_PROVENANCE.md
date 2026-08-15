@@ -21,12 +21,12 @@ The obligation panel reads `get_obligation(obligation_id)` and renders the store
 
 - `outcome`
 - `criterion_result`
-- `extracted_fact`
+- `evidence_excerpt`
 - `rationale`
 
-The UI never creates `extracted_fact` or `rationale` from `PASS`, `FAIL`, `COMPLETED`, or any other short result. If the contract has no evaluation, no evidence conclusion is displayed.
+The UI never creates `evidence_excerpt` or `rationale` from `PASS`, `FAIL`, `COMPLETED`, or any other short result. If the contract has no evaluation, no evidence conclusion is displayed.
 
-Validator consensus independently compares the material `outcome` and `criterion_result`. The longer text is stored leader output, not a claim that every validator produced identical prose.
+Validator consensus independently compares the material `outcome` and `criterion_result`. The excerpt and rationale are stored leader output. The contract rejects a leader excerpt that is not a verbatim substring of the leader-fetched page; validators independently refetch and derive the material result. The UI does not claim that every validator produced identical prose.
 
 ## Receipts and absent data
 

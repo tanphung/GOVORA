@@ -33,16 +33,16 @@ Only public browser configuration belongs in `.env.local`. Never place a private
 ## Verified Bradbury deployment
 
 - Network: `testnet-bradbury` (chain ID `4221`)
-- Contract: `0x820B8a56Da5481B9e024D02391af86129F07a64B`
-- Deploy transaction: `0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3`
-- P-1 constitutional review: `0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c`
-- P-2 constitutional review: `0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b`
-- O-1 evidence re-evaluation: `0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad`
+- Contract: `0x006A2a32D17D84FEDfB013Cd5A6952FC55AB4b79`
+- Deploy transaction: `0x59030b61287d8447a01a7b0b43ea8b99ffb7308ef3c5e6bce3605fa7cd945ba4`
+- P-1 constitutional review: `0x1b0aad264549efd84262aae638bc5a9ab95b272f827a4bbc616c6ad4746d7fbd`
+- P-2 constitutional review: `0x4c10255b0612f5e7808678ea56c300811f53fed7cff4cbb79ce5a56fe6d6aba6`
+- O-1 evidence evaluation: `0x029253d3d56d88d6e094ab14a3de8c7072572d83d9774334d35dfeab5ee5ae92`
 - Deployment is `FINALIZED / AGREE / FINISHED_WITH_RETURN`; schema, deployed source, and `get_dao` are observable.
 
-Explorer: [contract](https://explorer-bradbury.genlayer.com/address/0x820B8a56Da5481B9e024D02391af86129F07a64B), [deployment](https://explorer-bradbury.genlayer.com/tx/0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3), [P-1 review](https://explorer-bradbury.genlayer.com/tx/0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c), [P-2 review](https://explorer-bradbury.genlayer.com/tx/0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b), [O-1 evaluation](https://explorer-bradbury.genlayer.com/tx/0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad).
+Explorer: [contract](https://explorer-bradbury.genlayer.com/address/0x006A2a32D17D84FEDfB013Cd5A6952FC55AB4b79), [deployment](https://explorer-bradbury.genlayer.com/tx/0x59030b61287d8447a01a7b0b43ea8b99ffb7308ef3c5e6bce3605fa7cd945ba4), [P-1 review](https://explorer-bradbury.genlayer.com/tx/0x1b0aad264549efd84262aae638bc5a9ab95b272f827a4bbc616c6ad4746d7fbd), [P-2 review](https://explorer-bradbury.genlayer.com/tx/0x4c10255b0612f5e7808678ea56c300811f53fed7cff4cbb79ce5a56fe6d6aba6), [O-1 evaluation](https://explorer-bradbury.genlayer.com/tx/0x029253d3d56d88d6e094ab14a3de8c7072572d83d9774334d35dfeab5ee5ae92).
 
-The live showcase uses three real signing wallets. Anika proposes and delegates to Minh; Minh votes with weight two and triggers validator reviews; the founder supplies a third vote and executes. P-2 reserves two `0.002 GEN` obligations from a `0.006 GEN` treasury. O-1 first produced a real `NEEDS_EVIDENCE / INSUFFICIENT` verdict, then passed after its source was remediated to the official raw documentation. Its evaluation finalized, and the release parent is now accepted with the payout child transaction still pending.
+The live showcase uses three real signing wallets. Anika delegates to Minh, the round snapshot freezes Minh's weight at two, Anika then revokes for future rounds, and the founder supplies the third vote. P-1 demonstrates validator-requested remediation; P-2 reserves two `0.001 GEN` obligations from a deliberately small `0.003 GEN` treasury. O-1's first validator evaluation correctly stored `NEEDS_EVIDENCE / INSUFFICIENT`; the official raw GenLayer source has been identified for the next remediation transaction, but no second evaluation or release is claimed in this checkpoint.
 
 ## Known limitations
 
@@ -50,8 +50,7 @@ The live showcase uses three real signing wallets. Anika proposes and delegates 
 - Voting close is founder-triggered rather than time-enforced.
 - Reputation records are visible, but automatic scoring is not activated.
 - Three ignored local signing keys were used for the live multi-wallet showcase; no key is present in source, frontend variables, logs, or commits.
-- A parent release receipt is not proof of payment; any triggered child transfer must be verified independently.
-- No hosting credential is available in this workspace, so `dist/` is the verified frontend artifact rather than a public frontend URL.
+- The release parent must finalize successfully before its finality-bound EOA transfer is described as complete; Govora does not invent a child transaction.
 
 ## Review material
 

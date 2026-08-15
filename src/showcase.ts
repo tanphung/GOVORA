@@ -6,16 +6,17 @@ export type ShowcaseTransaction = {
   submittedAt?: string;
 };
 
-// Representative real transactions from the v1.6 Bradbury deployment. The UI
+// Representative real transactions from the v1.7.4 Bradbury deployment. The UI
 // fetches every receipt at runtime and never assigns lifecycle or verdict here.
 export const SHOWCASE_TRANSACTIONS: ShowcaseTransaction[] = [
-  { hash: "0xd1ee8d0a0244aded330633e985a589ffd030d6bdeb7eb37c67b50278ab90c3c3", label: "Deploy Govora v1.6", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b" },
-  { hash: "0xf91db57a2bb3a230ecebbfc1f5d07fadb80a2cfef72dfa7b82eba5305ab4d36c", label: "Anika submits P-1 constitutional review", actor: "0xDeBb2FF8cB7b55006336bD6F3525b4009b1535FC", relatedId: "P-1" },
-  { hash: "0x3df4b132efdee665536878c46e2488690e2f871aed249e1f88642585bc558c16", label: "Minh votes FOR P-1 with delegated weight", actor: "0x49A031EA660fbD74555466Cf99d35C135336AA17", relatedId: "P-1" },
-  { hash: "0x5fe146983a2900cb5cfe6428b36cad85140ed0faa0d71f62240a1b9ef6b5935b", label: "Minh submits P-2 constitutional review", actor: "0x49A031EA660fbD74555466Cf99d35C135336AA17", relatedId: "P-2" },
-  { hash: "0x2dad60138266eb02af45583f3fd451f9ed39aed6915f00bfb3de8ebf7e7542b2", label: "Execute P-2 and create two obligations", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b", relatedId: "P-2" },
-  { hash: "0x26c97bb1539f25d0a3d71444ef7daec1c8e726468b0288930c725bb9b3c9d8ac", label: "O-1 initial evidence verdict: insufficient", actor: "0x49A031EA660fbD74555466Cf99d35C135336AA17", relatedId: "O-1" },
-  { hash: "0xafaa2d6a72c672e6468f27d3aad14abde7afab60e43c6d2ab07c0c07bfdcb0bb", label: "Anika remediates O-1 evidence source", actor: "0xDeBb2FF8cB7b55006336bD6F3525b4009b1535FC", relatedId: "O-1" },
-  { hash: "0xdc60b9204c584f2840c8360ee78517c93d89f7939b894674437b437969648aad", label: "O-1 independent web re-evaluation: pass", actor: "0x49A031EA660fbD74555466Cf99d35C135336AA17", relatedId: "O-1" },
-  { hash: "0x41bfee9858a5641163d537e90336421f466f535d22bd3bcc3f8282ab84457459", label: "Founder releases finalized O-1 tranche", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b", relatedId: "O-1" },
+  { hash: "0x59030b61287d8447a01a7b0b43ea8b99ffb7308ef3c5e6bce3605fa7cd945ba4", label: "Deploy Govora v1.7.4", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b" },
+  { hash: "0xcce750751389444bee1a240dcdb3404a2529b092e5a703a446617dc5b8e093c5", label: "Founder registers Anika as proposer and voter", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b" },
+  { hash: "0xf87d5017349c4de66b228f599fbb839c6038eaed0d49bfc7544f8ab41d731ab7", label: "Anika delegates future-round power to Minh", actor: "0xDeBb2FF8cB7b55006336bD6F3525b4009b1535FC" },
+  { hash: "0x1b0aad264549efd84262aae638bc5a9ab95b272f827a4bbc616c6ad4746d7fbd", label: "Validator review of the initial P-1 design", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b", relatedId: "P-1" },
+  { hash: "0x4c10255b0612f5e7808678ea56c300811f53fed7cff4cbb79ce5a56fe6d6aba6", label: "Validator review of remediated P-2", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b", relatedId: "P-2" },
+  { hash: "0xe0726cc2bf964b60313ed68dc9b106c2a45deb7084c2736f456200c5f584ecdb", label: "Anika revokes only future-round delegation", actor: "0xDeBb2FF8cB7b55006336bD6F3525b4009b1535FC", relatedId: "P-2" },
+  { hash: "0x83262cb8df0db6293b0e3619a2e74dc9b6483fcb352e406adf6d487d0e1e5f68", label: "Minh votes FOR with snapshotted weight two", actor: "0x49A031EA660fbD74555466Cf99d35C135336AA17", relatedId: "P-2" },
+  { hash: "0xd03d325732982dd6bc0e14806ad9f0585cfe2d2220789fe1dec90c2373a7e201", label: "Execute P-2 and reserve staged obligations", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b", relatedId: "P-2" },
+  { hash: "0x1c87ca1b1e735340fa4f4bfd031f1373363921a58be164e3b88c9188db6f8c46", label: "Anika claims O-1 with the official source", actor: "0xDeBb2FF8cB7b55006336bD6F3525b4009b1535FC", relatedId: "O-1" },
+  { hash: "0x029253d3d56d88d6e094ab14a3de8c7072572d83d9774334d35dfeab5ee5ae92", label: "O-1 evidence verdict: insufficient", actor: "0xe78def025ce53c9b46ac56cf19f720391119fa5b", relatedId: "O-1" },
 ];

@@ -192,7 +192,8 @@ footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px
 }
 @media (max-width: 780px) {
   .topbar { position: static; grid-template-columns: 1fr auto; gap: 12px; padding: 14px 16px; }
-  .topbar nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; border-radius: 12px; }
+  .topbar nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; border-radius: 12px; scrollbar-width: none; }
+  .topbar nav::-webkit-scrollbar { display: none; }
   .topbar nav button { flex: 1; white-space: nowrap; }
   .wallet-button { padding: 9px; }.wordmark small { display: none; }
   main { width: min(100% - 24px, 1380px); padding-top: 10px; }

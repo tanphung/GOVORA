@@ -1,21 +1,21 @@
 {
-  "status": "VERIFIED_ACCEPTED_FINALITY_PENDING",
-  "version": "1.7.3",
+  "status": "VERIFIED_FINALIZED",
+  "version": "1.7.4",
   "network": "testnet-bradbury",
   "chainId": 4221,
   "deployer": "0xe78def025ce53c9b46ac56cf19f720391119fa5b",
-  "contractAddress": "0x18DE1b250c7d36652eCa312B3779d3347BF17c9d",
-  "deploymentTransaction": "0xe62932ff84a6f842f2345aed6b0af9d183f763b8781cbaaebe3689fd5d5c1992",
+  "contractAddress": "0x006A2a32D17D84FEDfB013Cd5A6952FC55AB4b79",
+  "deploymentTransaction": "0x59030b61287d8447a01a7b0b43ea8b99ffb7308ef3c5e6bce3605fa7cd945ba4",
   "deploymentCommand": "node scripts/deploy-bradbury.mjs",
-  "lifecycleStatus": "ACCEPTED",
+  "lifecycleStatus": "FINALIZED",
   "executionResult": "FINISHED_WITH_RETURN",
   "consensusResult": "AGREE",
   "budget": {
     "maximumGEN": "0.2",
     "v17IncrementalMaximumGEN": "0.07",
     "balanceBeforeAllBradburyWorkGEN": "23.5836883742621065",
-    "balanceAfterV17DeploymentGEN": "23.46107384235015975",
-    "latestObservedOutflowGEN": "0.12261453191194675",
+    "balanceAfterV17DeploymentGEN": "23.45393647481265855",
+    "latestObservedOutflowGEN": "0.12975189944944795",
     "withinBudget": true,
     "treasuryDepositGEN": "0.003",
     "grantReservedGEN": "0.002"
@@ -34,8 +34,28 @@
     "multiWalletState": false,
     "postDeploymentSmoke": false
   },
-  "showcase": {},
+  "showcase": {
+    "p1": {
+      "reviewTransaction": "0x1b0aad264549efd84262aae638bc5a9ab95b272f827a4bbc616c6ad4746d7fbd"
+    },
+    "p2": {
+      "reviewTransaction": "0x4c10255b0612f5e7808678ea56c300811f53fed7cff4cbb79ce5a56fe6d6aba6",
+      "openVotingTransaction": "0x6e77f053bad2ee9327e789c92efbf682257570b5cda6e340b26958b046da6f46",
+      "delegateVoteTransaction": "0x83262cb8df0db6293b0e3619a2e74dc9b6483fcb352e406adf6d487d0e1e5f68",
+      "executeTransaction": "0xd03d325732982dd6bc0e14806ad9f0585cfe2d2220789fe1dec90c2373a7e201"
+    },
+    "o1": {
+      "initialEvaluationTransaction": "0x029253d3d56d88d6e094ab14a3de8c7072572d83d9774334d35dfeab5ee5ae92",
+      "evaluationTransaction": "0x029253d3d56d88d6e094ab14a3de8c7072572d83d9774334d35dfeab5ee5ae92"
+    }
+  },
   "supersededDeployments": [
+    {
+      "version": "1.7.3",
+      "contractAddress": "0x18DE1b250c7d36652eCa312B3779d3347BF17c9d",
+      "transaction": "0xe62932ff84a6f842f2345aed6b0af9d183f763b8781cbaaebe3689fd5d5c1992",
+      "reason": "Superseded after Bradbury evidence execution exposed nondeterministic callback storage capture; v1.7.4 restores the deployed runtime-safe nested callback pattern while preserving independent validator re-fetching and source-backed excerpts."
+    },
     {
       "version": "1.7.2",
       "contractAddress": "0xCA7DbEefB277246c71Ed9B7d9e46d475Ac4c1CAb",
@@ -68,7 +88,7 @@
     }
   ],
   "explorer": {
-    "contract": "https://explorer-bradbury.genlayer.com/address/0x18DE1b250c7d36652eCa312B3779d3347BF17c9d",
-    "deployment": "https://explorer-bradbury.genlayer.com/tx/0xe62932ff84a6f842f2345aed6b0af9d183f763b8781cbaaebe3689fd5d5c1992"
+    "contract": "https://explorer-bradbury.genlayer.com/address/0x006A2a32D17D84FEDfB013Cd5A6952FC55AB4b79",
+    "deployment": "https://explorer-bradbury.genlayer.com/tx/0x59030b61287d8447a01a7b0b43ea8b99ffb7308ef3c5e6bce3605fa7cd945ba4"
   }
 }

@@ -8,7 +8,7 @@ const MAX_TOTAL_SPEND = 200_000_000_000_000_000n;
 const MAX_V17_INCREMENTAL_SPEND = 70_000_000_000_000_000n;
 const TREASURY_DEPOSIT = 3_000_000_000_000_000n;
 const GRANT_AMOUNT = 2_000_000_000_000_000n;
-const EVIDENCE_URL = "https://docs.genlayer.com/developers/intelligent-contracts/features/messages";
+const EVIDENCE_URL = "https://raw.githubusercontent.com/genlayerlabs/genlayer-docs/main/pages/developers/intelligent-contracts/features/messages.mdx";
 
 function loadEnv(file) {
   const values = {};
@@ -38,6 +38,12 @@ if (!deployment.version.startsWith("1.7.") || !/^0x[0-9a-fA-F]{40}$/.test(deploy
 const CONTRACT = deployment.contractAddress;
 const accounts = [1, 2, 3].map(index => createAccount(key(env, `ACCOUNT${index}_PRIVATE_KEY`)));
 const [founder, builder, delegate] = accounts;
+for (const [label, account] of [["founder", founder], ["builder", builder], ["delegate", delegate]]) {
+  const expected = deployment.actors?.[label];
+  if (!expected || account.address.toLowerCase() !== expected.toLowerCase()) {
+    throw new Error(`${label} wallet does not match the verified deployment record`);
+  }
+}
 const [founderClient, builderClient, delegateClient] = accounts.map(account => createClient({ chain: testnetBradbury, account }));
 const originalBalance = genToAtto(deployment.budget.balanceBeforeAllBradburyWorkGEN);
 const v17StartBalance = genToAtto(deployment.budget.balanceAfterV17DeploymentGEN);
@@ -81,7 +87,7 @@ async function waitFor(check, label, attempts = 60) {
   for (let i = 0; i < attempts; i += 1) { const value = await check(); if (value) return value; await new Promise(resolve => setTimeout(resolve, 2_000)); }
   throw new Error(`${label} did not become readable`);
 }
-async function finalized(client, hash, polls = 150) {
+async function finalized(client, hash, polls = 450) {
   for (let i = 0; i < polls; i += 1) {
     try {
       const result = fields(await client.getTransaction({ hash }));
@@ -91,6 +97,27 @@ async function finalized(client, hash, polls = 150) {
     await new Promise(resolve => setTimeout(resolve, 5_000));
   }
   throw new Error("Finalization timeout");
+}
+
+if (process.argv.includes("--preflight")) {
+  const [balances, dao, members, proposals, obligations] = await Promise.all([
+    Promise.all(accounts.map((account) => founderClient.getBalance({ address: account.address }))),
+    read("get_dao").then(parse),
+    read("get_ids", ["MEMBERS"]),
+    read("get_ids", ["PROPOSALS"]),
+    read("get_ids", ["OBLIGATIONS"]),
+  ]);
+  console.log(JSON.stringify({
+    ok: true,
+    network: "testnet-bradbury",
+    chainId: 4221,
+    contract: CONTRACT,
+    balances: accounts.map((account, index) => ({ address: account.address, attoGEN: balances[index].toString() })),
+    dao,
+    counts: { members: members.length, proposals: proposals.length, obligations: obligations.length },
+    budget: await budget(),
+  }, (_, value) => typeof value === "bigint" ? value.toString() : value, 2));
+  process.exit(0);
 }
 
 for (const [address, name, roles] of [[builder.address, "Anika Rao", "MEMBER|PROPOSER|VOTER"], [delegate.address, "Minh Tran", "MEMBER|VOTER|DELEGATE"]]) {
@@ -108,21 +135,21 @@ if (BigInt(daoState.treasury.deposited) < TREASURY_DEPOSIT) {
 const targetProposal = "P-2";
 const title = "Stage and verify finality-safe GenLayer release guidance";
 if ((await read("get_ids", ["PROPOSALS"])).length === 0) {
-  await write(builderClient, builder, "create_proposal", [
+  await write(founderClient, founder, "create_proposal", [
     "Verify and fund finality-safe GenLayer release guidance",
     "Fund a contributor only after validators independently verify official GenLayer documentation describing how external EOA transfers are bound to parent transaction finality.",
     "GRANT", "Publish a reviewer-ready finality guidance note.", builder.address, GRANT_AMOUNT, 1n,
     JSON.stringify(["The official GenLayer Messages documentation must state that external messages can only execute on finalized parent transactions and cannot use accepted-state emission."]),
-  ], 0n, "Anika drafts an initial single-milestone grant", "P-1");
+  ], 0n, "Founder drafts an initial single-milestone grant", "P-1");
   await waitFor(async () => (await read("get_ids", ["PROPOSALS"])).length === 1, "P-1");
 }
 let initialProposal = parse(await read("get_proposal", ["P-1"]));
 if (initialProposal.status === "DRAFT") {
-  await write(delegateClient, delegate, "submit_for_review", ["P-1"], 0n, "Minh reviews the initial P-1 design", "P-1");
+  await write(founderClient, founder, "submit_for_review", ["P-1"], 0n, "Founder triggers validator review of the initial P-1 design", "P-1");
   initialProposal = await waitFor(async () => { const state = parse(await read("get_proposal", ["P-1"])); return state.status !== "DRAFT" ? state : null; }, "P-1 review indexing");
 }
 if ((await read("get_ids", ["PROPOSALS"])).length === 1) {
-  await write(builderClient, builder, "create_proposal", [
+  await write(founderClient, founder, "create_proposal", [
     title,
     "Fund two staged deliverables only after validators independently verify official GenLayer documentation about external-message finality and receipt execution semantics.",
     "GRANT",
@@ -134,13 +161,13 @@ if ((await read("get_ids", ["PROPOSALS"])).length === 1) {
       "The official GenLayer Messages documentation must state that external messages can only execute on finalized parent transactions and cannot use accepted-state emission.",
       "The official GenLayer transaction documentation must distinguish lifecycle finality from successful contract execution results.",
     ]),
-  ], 0n, "Anika remediates P-1 with a staged two-milestone grant", targetProposal);
+  ], 0n, "Founder remediates P-1 with a staged two-milestone grant", targetProposal);
   await waitFor(async () => (await read("get_ids", ["PROPOSALS"])).length === 2, targetProposal);
 }
 let proposalState = parse(await read("get_proposal", [targetProposal]));
 let reviewHash = deployment.showcase?.p2?.reviewTransaction || "";
 if (["DRAFT", "NEEDS_REVISION"].includes(proposalState.status)) {
-  reviewHash = await write(delegateClient, delegate, "submit_for_review", [targetProposal], 0n, "Minh submits remediated P-2 for constitutional consensus", targetProposal);
+  reviewHash = await write(founderClient, founder, "submit_for_review", [targetProposal], 0n, "Founder triggers constitutional consensus for remediated P-2", targetProposal);
   proposalState = await waitFor(async () => { const state = parse(await read("get_proposal", [targetProposal])); return state.status !== "DRAFT" ? state : null; }, "P-2 review indexing");
 }
 if (!["CONSTITUTION_COMPLIANT", "VOTING_ACTIVE", "PASSED", "OBLIGATIONS_ACTIVE"].includes(proposalState.status)) {
@@ -148,7 +175,10 @@ if (!["CONSTITUTION_COMPLIANT", "VOTING_ACTIVE", "PASSED", "OBLIGATIONS_ACTIVE"]
 }
 if (proposalState.status === "CONSTITUTION_COMPLIANT") {
   await write(founderClient, founder, "open_voting", [targetProposal], 0n, "Founder opens P-2 with a frozen voter snapshot", targetProposal);
-  proposalState = parse(await read("get_proposal", [targetProposal]));
+  proposalState = await waitFor(async () => {
+    const state = parse(await read("get_proposal", [targetProposal]));
+    return state.status === "VOTING_ACTIVE" ? state : null;
+  }, "P-2 voting-open indexing");
 }
 activity = Array.from(await read("get_activity"), item => parse(item));
 if (proposalState.status === "VOTING_ACTIVE" && !activity.some(item => item.kind === "DELEGATION_REVOKED" && item.actor.toLowerCase() === builder.address.toLowerCase())) {
@@ -156,15 +186,24 @@ if (proposalState.status === "VOTING_ACTIVE" && !activity.some(item => item.kind
 }
 if (proposalState.status === "VOTING_ACTIVE" && proposalState.for === "0") {
   await write(delegateClient, delegate, "cast_vote", [targetProposal, "FOR"], 0n, "Minh votes FOR with snapshotted delegated power", targetProposal);
-  proposalState = parse(await read("get_proposal", [targetProposal]));
+  proposalState = await waitFor(async () => {
+    const state = parse(await read("get_proposal", [targetProposal]));
+    return BigInt(state.for || "0") >= 2n ? state : null;
+  }, "P-2 delegated vote indexing");
 }
 if (proposalState.status === "VOTING_ACTIVE" && proposalState.for === "2") {
   await write(founderClient, founder, "cast_vote", [targetProposal, "FOR"], 0n, "Founder votes FOR P-2", targetProposal);
-  proposalState = parse(await read("get_proposal", [targetProposal]));
+  proposalState = await waitFor(async () => {
+    const state = parse(await read("get_proposal", [targetProposal]));
+    return BigInt(state.for || "0") >= 3n ? state : null;
+  }, "P-2 founder vote indexing");
 }
 if (proposalState.status === "VOTING_ACTIVE") {
   await write(founderClient, founder, "close_voting", [targetProposal], 0n, "Founder closes P-2 voting", targetProposal);
-  proposalState = parse(await read("get_proposal", [targetProposal]));
+  proposalState = await waitFor(async () => {
+    const state = parse(await read("get_proposal", [targetProposal]));
+    return state.status !== "VOTING_ACTIVE" ? state : null;
+  }, "P-2 close-voting indexing");
 }
 if (proposalState.status === "PASSED") {
   await write(founderClient, founder, "execute_proposal", [targetProposal], 0n, "Execute P-2 and reserve two staged obligations", targetProposal);
@@ -179,10 +218,16 @@ if (["PENDING", "NEEDS_EVIDENCE"].includes(obligationState.state)) {
 }
 let evaluationHash = deployment.showcase?.o1?.evaluationTransaction || "";
 if (obligationState.state === "CLAIMED") {
-  evaluationHash = await write(delegateClient, delegate, "evaluate_obligation", ["O-1"], 0n, "Minh triggers independent source-backed O-1 consensus", "O-1");
-  await finalized(delegateClient, evaluationHash);
+  evaluationHash = await write(founderClient, founder, "evaluate_obligation", ["O-1"], 0n, "Founder triggers independent source-backed O-1 consensus", "O-1");
+  await finalized(founderClient, evaluationHash);
   obligationOuter = await waitFor(async () => { const outer = parse(await read("get_obligation", ["O-1"])); return parse(outer.obligation).state === "COMPLETED_PENDING_FINALIZATION" ? outer : null; }, "O-1 completed verdict");
   obligationState = parse(obligationOuter.obligation);
+}
+if (obligationState.state === "COMPLETED_PENDING_FINALIZATION") {
+  if (!/^0x[0-9a-fA-F]{64}$/.test(evaluationHash)) {
+    throw new Error("Verified O-1 evaluation transaction hash is required before release");
+  }
+  await finalized(founderClient, evaluationHash);
 }
 let releaseHash = deployment.showcase?.o1?.releaseTransaction || "";
 let releaseReceipt = { lifecycle: "", execution: "", consensus: "" };

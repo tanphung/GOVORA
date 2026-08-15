@@ -14,4 +14,4 @@ Expected pairs are `COMPLETED / PASS`, `NEEDS_EVIDENCE / INSUFFICIENT`, or `BREA
 
 ## Side effects and transparency
 
-Leader and validator callbacks never write storage, increment counters, transfer GEN, or emit child messages. Deterministic code records consensus output only after agreement. The UI shows receipt facts only when exposed by Bradbury and never invents individual validator reasoning. Any payout requires independent verification of the triggered child transaction.
+Leader and validator callbacks never write storage, increment counters, transfer GEN, or emit messages. Deterministic code records consensus output only after agreement. The UI shows receipt facts only when exposed by Bradbury and never invents individual validator reasoning. Release stays locked until the evidence transaction is finalized, and the finality-bound EOA transfer is reported from the real release parent receipt.

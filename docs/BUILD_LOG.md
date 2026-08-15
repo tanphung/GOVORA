@@ -1,5 +1,16 @@
 # Govora build log
 
+## 2026-08-16 - v1.7.4 submission hardening
+
+- Added immutable per-round voter eligibility, delegate-root, and voting-power snapshots plus long-chain cycle detection.
+- Separated consensus decision fields from leader narrative fields in contract output, frontend labels, and documentation.
+- Added source-backed `evidence_excerpt`; leader execution rejects excerpts absent from the fetched page and validators independently refetch and derive the material outcome/result.
+- Corrected settlement semantics to `RELEASE_COMMITTED_ON_FINALIZATION` with a finality-bound external EOA transfer reported through the parent receipt.
+- Deployed v1.7.4 to `0x006A2a32D17D84FEDfB013Cd5A6952FC55AB4b79`; deployment `0x59030b61287d8447a01a7b0b43ea8b99ffb7308ef3c5e6bce3605fa7cd945ba4` is `FINALIZED / AGREE / FINISHED_WITH_RETURN`, with schema, source, and `get_dao` verified.
+- Seeded three real wallets, a revoke-after-snapshot vote proving weight two, two constitutional reviews, and two `0.001 GEN` obligations from a `0.003 GEN` treasury.
+- O-1 evaluation `0x029253d3d56d88d6e094ab14a3de8c7072572d83d9774334d35dfeab5ee5ae92` executed as `ACCEPTED / AGREE / FINISHED_WITH_RETURN`, while the contract verdict itself was `NEEDS_EVIDENCE / INSUFFICIENT`. The official raw GenLayer source was identified for remediation, but no second evaluation or release was submitted before this safe stop.
+- Passed GenVM lint (3 checks, 21 methods), 17 direct tests, 7 frontend tests, production build, and the StudioNet constitutional integration test. The full StudioNet evidence test encountered a prolonged network wait and was stopped without being reported as passed; Bradbury evidence execution is the authoritative live test.
+
 ## 2026-08-12 - v1.6 multi-wallet evidence showcase
 
 - Added proposal-specific milestone criteria and semantic verdict-pair validation.
